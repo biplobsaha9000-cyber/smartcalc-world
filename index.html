@@ -4,110 +4,595 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Free online calculators for finance, business and everyday life.">
-<title>SmartCalc World - Free Online Calculators</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="SmartCalc World - Your online calculator hub for finance, business, engineering and everyday calculations.">
+<title>SmartCalc World - Your Online Calculator Hub</title>
+
 <style>
+:root{
+  --purple:#7138e8;
+  --pink:#f0449b;
+  --blue:#1768ef;
+  --ink:#20243a;
+  --muted:#85899b;
+  --bg:#fafaff;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#17233b}
-header{background:#102b50;color:white;padding:25px 6%;text-align:center}
-header h1{margin:0;font-size:30px}
-header p{color:#d4e3f7}
-.container{max-width:1000px;margin:25px auto;padding:15px}
-.search{width:100%;padding:14px;border:1px solid #ccd5e2;border-radius:10px;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}
-.card{background:white;padding:22px;border-radius:14px;box-shadow:0 3px 15px #102b5010}
-.card h2{font-size:20px;color:#174b83}
-input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd5e2;border-radius:7px;font-size:15px}
-button{width:100%;padding:12px;background:#1768c4;color:white;border:0;border-radius:7px;font-size:15px;cursor:pointer}
-button:hover{background:#104e96}
-.result{margin-top:12px;padding:12px;background:#edf5ff;border-radius:7px;font-weight:bold;min-height:40px}
-footer{text-align:center;padding:25px;color:#65738a}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:#fff;
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1180px;margin:auto;padding:0 22px}
+
+/* Navigation */
+.nav{
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--purple)}
+.navlinks{display:flex;align-items:center;gap:27px;font-size:14px;color:#65687a}
+.navlinks a:hover{color:var(--purple)}
+.nav-btn{
+  background:var(--purple);
+  color:white;
+  border:0;
+  border-radius:25px;
+  padding:11px 19px;
+  font-size:13px;
+}
+
+/* Hero */
+.hero{
+  min-height:300px;
+  border-radius:25px;
+  padding:42px 45px;
+  color:white;
+  background:linear-gradient(115deg,#6632ed,#a23de8 54%,#f04d9b);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-content{max-width:540px;position:relative;z-index:1}
+.hero h1{
+  font-size:clamp(30px,4vw,45px);
+  line-height:1.13;
+  margin:0 0 15px;
+  letter-spacing:-1.4px;
+}
+.hero p{font-size:14px;line-height:1.8;color:#f3e9ff;max-width:470px}
+.hero-search{
+  display:flex;
+  align-items:center;
+  background:#ffffff28;
+  border:1px solid #ffffff65;
+  border-radius:30px;
+  padding:5px 13px;
+  max-width:370px;
+  margin-top:23px;
+}
+.hero-search input{
+  background:transparent;
+  border:0;
+  outline:0;
+  width:100%;
+  min-width:0;
+  color:white;
+  padding:10px;
+}
+.hero-search input::placeholder{color:#f2e7ff}
+.hero-art{
+  width:245px;
+  height:210px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+.calc-art{
+  width:165px;
+  height:185px;
+  border-radius:24px;
+  background:linear-gradient(145deg,#fdfcff,#e4d7ff);
+  transform:rotate(-9deg);
+  box-shadow:0 20px 40px #38147d66;
+  padding:16px;
+  color:#6841d9;
+}
+.calc-screen{
+  background:#d9d1ff;
+  height:38px;
+  border-radius:9px;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  padding:7px;
+  font-weight:bold;
+  font-size:19px;
+}
+.calc-keys{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.calc-keys span{
+  height:27px;
+  border-radius:7px;
+  background:#eee8ff;
+  display:grid;
+  place-items:center;
+  font-weight:bold;
+}
+.calc-keys span:nth-child(3n){background:#f2a2c8;color:#fff}
+.float-icon{
+  position:absolute;
+  font-size:29px;
+  background:#ffffff32;
+  border:1px solid #ffffff55;
+  border-radius:14px;
+  padding:9px;
+}
+.float-one{top:4px;right:0}
+.float-two{bottom:12px;left:0}
+
+/* Sections */
+.section{padding:38px 0 5px}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:22px;
+}
+.section-head h2{font-size:22px;margin:0 0 6px}
+.section-head p{font-size:12px;color:var(--muted);margin:0}
+.view-all{font-size:12px;color:var(--purple);font-weight:bold}
+.popular{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.popular-item{
+  text-align:center;
+  padding:18px 10px;
+  border:1px solid #f0edf7;
+  border-radius:15px;
+  background:#fff;
+  transition:.2s;
+}
+.popular-item:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 22px #36215d12;
+}
+.round-icon{
+  width:48px;height:48px;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  font-size:23px;
+  margin:0 auto 11px;
+}
+.popular-item strong{font-size:12px;display:block}
+.popular-item small{color:var(--muted);font-size:11px}
+
+/* Categories */
+.categories{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.category-card{
+  border:1px solid #efedf5;
+  border-radius:15px;
+  padding:20px 10px;
+  text-align:center;
+  background:#fff;
+}
+.category-card .round-icon{width:43px;height:43px}
+.category-card h3{font-size:13px;margin:8px 0 5px}
+.category-card p{font-size:11px;color:var(--muted);margin:0}
+
+/* Calculator area */
+.tools-area{padding-top:42px}
+.tool-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:17px;
+}
+.tool-card{
+  background:#fff;
+  border:1px solid #eaeaf1;
+  border-radius:17px;
+  padding:21px;
+  box-shadow:0 4px 16px #24204b08;
+  scroll-margin-top:20px;
+}
+.tool-icon{font-size:24px;margin-bottom:10px}
+.tool-card h3{font-size:17px;margin:0 0 7px}
+.tool-card>p{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 16px}
+label{display:block;font-size:12px;font-weight:600;margin:11px 0 6px}
+.tool-card input,.tool-card select{
+  width:100%;
+  padding:12px;
+  border:1px solid #e1e2ec;
+  border-radius:9px;
+  background:#fbfbfe;
+  outline:none;
+  font-size:14px;
+  min-width:0;
+}
+.tool-card input:focus,.tool-card select:focus{border-color:var(--purple)}
+.calc-button{
+  width:100%;
+  padding:13px;
+  margin-top:14px;
+  border:0;
+  color:#fff;
+  border-radius:9px;
+  background:linear-gradient(100deg,#6540e8,#8c49e8);
+  font-weight:bold;
+  font-size:13px;
+}
+.calc-button:hover{opacity:.9}
+.result{
+  margin-top:12px;
+  padding:12px;
+  background:#f1edff;
+  color:#6536cb;
+  min-height:42px;
+  border-radius:9px;
+  font-size:13px;
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+.result.error{background:#fff0f1;color:#c02645}
+
+/* Custom banner */
+.custom-banner{
+  margin:38px 0;
+  padding:25px;
+  border-radius:17px;
+  background:linear-gradient(105deg,#1264e8,#247df7);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.custom-banner h2{font-size:20px;margin:0 0 8px}
+.custom-banner p{font-size:12px;color:#e2edff;margin:0}
+.custom-banner a{
+  background:white;color:#1768e9;
+  padding:12px 17px;border-radius:9px;
+  font-size:12px;font-weight:bold;white-space:nowrap;
+}
+
+/* Footer */
+footer{
+  background:#f7f6fc;
+  padding:32px 20px 80px;
+  text-align:center;
+  color:#77788b;
+  font-size:12px;
+}
+footer strong{font-size:19px;color:#27223e}
+footer p{line-height:1.8}
+footer a{margin:0 8px;color:#6340c8}
+
+/* Mobile bottom navigation */
+.bottom-nav{display:none}
+
+/* Responsive */
+@media(max-width:800px){
+  .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-art{width:180px}
+  .hero{padding:32px}
+}
+@media(max-width:560px){
+  .wrap{padding:0 15px}
+  .nav{height:61px}
+  .logo{font-size:19px}
+  .navlinks{display:none}
+  .nav-btn{padding:9px 13px;font-size:11px}
+  .hero{
+    min-height:245px;
+    border-radius:18px;
+    padding:27px 21px;
+    display:block;
+  }
+  .hero h1{font-size:30px;max-width:290px}
+  .hero p{font-size:12px;max-width:290px}
+  .hero-search{max-width:100%;margin-top:18px}
+  .hero-art{display:none}
+  .section{padding-top:29px}
+  .section-head h2{font-size:19px}
+  .popular{grid-template-columns:repeat(2,1fr);gap:10px}
+  .popular-item{padding:14px 7px}
+  .categories{grid-template-columns:repeat(2,1fr);gap:10px}
+  .category-card{padding:15px 7px}
+  .tool-grid{grid-template-columns:1fr;gap:13px}
+  .tool-card{padding:19px}
+  .custom-banner{padding:19px;align-items:flex-start;flex-direction:column}
+  .custom-banner h2{font-size:18px}
+  footer{padding-bottom:95px}
+  .bottom-nav{
+    display:flex;
+    position:fixed;
+    bottom:0;left:0;right:0;
+    height:66px;
+    background:#fff;
+    border-top:1px solid #eeeaf5;
+    justify-content:space-around;
+    align-items:center;
+    z-index:10;
+    box-shadow:0 -4px 15px #1a17420a;
+  }
+  .bottom-nav a{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    font-size:10px;
+    color:#77778a;
+    min-width:50px;
+  }
+  .bottom-nav b{font-size:20px;font-weight:normal}
+  .bottom-nav a.active{color:var(--purple)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
 </style>
 </head>
+
 <body>
-<header>
-<h1>SmartCalc World</h1>
-<p>One Platform. Every Calculation.</p>
-</header>
+<div class="wrap">
+<nav class="nav">
+  <a class="logo" href="#">Smart<span>Calc</span> World</a>
+  <div class="navlinks">
+    <a href="#">Home</a>
+    <a href="#popular">Popular</a>
+    <a href="#categories">Categories</a>
+    <a href="#tools">All Tools</a>
+  </div>
+  <a class="nav-btn" href="#tools">Explore Tools</a>
+</nav>
 
-<main class="container">
-<input class="search" id="search" placeholder="Search calculators..." oninput="filterTools()">
-
-<div class="grid" id="tools">
-
-<section class="card" data-name="percentage calculator">
-<h2>Percentage Calculator</h2>
-<input type="number" id="p1" placeholder="Enter amount">
-<input type="number" id="p2" placeholder="Enter percentage (%)">
-<button onclick="percentage()">Calculate</button>
-<div class="result" id="r1">Your result will appear here</div>
+<section class="hero">
+  <div class="hero-content">
+    <h1>Your Online<br>Calculator Hub</h1>
+    <p>Powerful, fast and easy-to-use calculators for finance, business, engineering and everyday life.</p>
+    <div class="hero-search">
+      <span>⌕</span>
+      <input id="search" type="search"
+       placeholder="Search calculators..."
+       oninput="filterTools()">
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <span class="float-icon float-one">％</span>
+    <span class="float-icon float-two">💰</span>
+    <div class="calc-art">
+      <div class="calc-screen">123</div>
+      <div class="calc-keys">
+        <span>7</span><span>8</span><span>÷</span>
+        <span>4</span><span>5</span><span>×</span>
+        <span>1</span><span>2</span><span>−</span>
+        <span>0</span><span>.</span><span>+</span>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="card" data-name="profit loss calculator">
-<h2>Profit & Loss Calculator</h2>
-<input type="number" id="cost" placeholder="Cost price">
-<input type="number" id="selling" placeholder="Selling price">
-<button onclick="profit()">Calculate</button>
-<div class="result" id="r2">Your result will appear here</div>
+<section class="section" id="popular">
+  <div class="section-head">
+    <div>
+      <h2>Popular Calculators</h2>
+      <p>Quick access to useful everyday tools</p>
+    </div>
+    <a class="view-all" href="#tools">View All →</a>
+  </div>
+  <div class="popular">
+    <a class="popular-item" href="#profit">
+      <div class="round-icon" style="background:#e7efff;color:#3471e5">🏦</div>
+      <strong>Profit & Loss</strong>
+      <small>Business Calculator</small>
+    </a>
+    <a class="popular-item" href="#percentage">
+      <div class="round-icon" style="background:#fff0e8;color:#ed8750">％</div>
+      <strong>Percentage</strong>
+      <small>Percentage Calculator</small>
+    </a>
+    <a class="popular-item" href="#length">
+      <div class="round-icon" style="background:#eeeaff;color:#7959d8">📏</div>
+      <strong>Length Converter</strong>
+      <small>Unit Converter</small>
+    </a>
+    <a class="popular-item" href="#tools">
+      <div class="round-icon" style="background:#ffeaf4;color:#dc5895">＋</div>
+      <strong>More Tools</strong>
+      <small>Explore Calculators</small>
+    </a>
+  </div>
 </section>
 
-<section class="card" data-name="length converter">
-<h2>Length Converter</h2>
-<input type="number" id="length" placeholder="Enter value">
-<select id="unit">
-<option value="1">Meter</option>
-<option value="0.01">Centimeter</option>
-<option value="1000">Kilometer</option>
-<option value="0.0254">Inch</option>
-<option value="0.3048">Foot</option>
-</select>
-<button onclick="convert()">Convert to meters</button>
-<div class="result" id="r3">Your result will appear here</div>
+<section class="section" id="categories">
+  <div class="section-head">
+    <div>
+      <h2>Calculator Categories</h2>
+      <p>Choose a category to explore useful tools</p>
+    </div>
+  </div>
+  <div class="categories">
+    <a class="category-card" href="#tools">
+      <div class="round-icon" style="background:#fff0e9">💰</div>
+      <h3>Financial Calculators</h3>
+      <p>Money & percentages</p>
+    </a>
+    <a class="category-card" href="#tools">
+      <div class="round-icon" style="background:#ffedf3">📈</div>
+      <h3>Business Calculators</h3>
+      <p>Profit & business</p>
+    </a>
+    <a class="category-card" href="#tools">
+      <div class="round-icon" style="background:#efedff">📐</div>
+      <h3>Engineering Tools</h3>
+      <p>Units & measurements</p>
+    </a>
+    <a class="category-card" href="#tools">
+      <div class="round-icon" style="background:#fff5df">🧮</div>
+      <h3>Math Calculators</h3>
+      <p>Everyday mathematics</p>
+    </a>
+  </div>
 </section>
 
+<section class="tools-area" id="tools">
+  <div class="section-head">
+    <div>
+      <h2>All Calculators</h2>
+      <p>Simple tools, accurate results</p>
+    </div>
+  </div>
+
+  <div class="tool-grid">
+
+    <section class="tool-card" id="percentage" data-name="percentage calculator finance math">
+      <div class="tool-icon">％</div>
+      <h3>Percentage Calculator</h3>
+      <p>Calculate any percentage of an amount.</p>
+      <label for="p1">Amount</label>
+      <input type="number" id="p1" placeholder="Enter amount">
+      <label for="p2">Percentage (%)</label>
+      <input type="number" id="p2" placeholder="Enter percentage">
+      <button class="calc-button" onclick="percentage()">Calculate Now →</button>
+      <div class="result" id="r1" aria-live="polite">Your result will appear here</div>
+    </section>
+
+    <section class="tool-card" id="profit" data-name="profit loss calculator business finance">
+      <div class="tool-icon">📈</div>
+      <h3>Profit & Loss Calculator</h3>
+      <p>Calculate business profit, loss and percentage.</p>
+      <label for="cost">Cost Price</label>
+      <input type="number" id="cost" placeholder="Enter cost price">
+      <label for="selling">Selling Price</label>
+      <input type="number" id="selling" placeholder="Enter selling price">
+      <button class="calc-button" onclick="profit()">Calculate Now →</button>
+      <div class="result" id="r2" aria-live="polite">Your result will appear here</div>
+    </section>
+
+    <section class="tool-card" id="length" data-name="length converter engineering unit">
+      <div class="tool-icon">📏</div>
+      <h3>Length Converter</h3>
+      <p>Convert different units into meters.</p>
+      <label for="lengthValue">Enter Value</label>
+      <input type="number" id="lengthValue" placeholder="Enter value">
+      <label for="unit">Select Unit</label>
+      <select id="unit">
+        <option value="1">Meter</option>
+        <option value="0.01">Centimeter</option>
+        <option value="1000">Kilometer</option>
+        <option value="0.0254">Inch</option>
+        <option value="0.3048">Foot</option>
+      </select>
+      <button class="calc-button" onclick="convert()">Convert Now →</button>
+      <div class="result" id="r3" aria-live="polite">Your result will appear here</div>
+    </section>
+
+  </div>
+</section>
+
+<section class="custom-banner">
+  <div>
+    <h2>Smart Calculations, Made Easy</h2>
+    <p>Discover simple tools to save your time every day.</p>
+  </div>
+  <a href="#tools">Explore Calculators →</a>
+</section>
 </div>
-</main>
 
 <footer>
-<p>SmartCalc World © 2026 | Free Online Tools</p>
-<p>Simple calculations for everyone.</p>
+  <strong>SmartCalc World</strong>
+  <p>Your Online Calculator Hub</p>
+  <p>
+    <a href="#">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#tools">Calculators</a>
+  </p>
+  <p>© 2026 SmartCalc World. All rights reserved.</p>
 </footer>
 
+<nav class="bottom-nav" aria-label="Mobile navigation">
+  <a href="#" class="active"><b>⌂</b>Home</a>
+  <a href="#popular"><b>☆</b>Popular</a>
+  <a href="#categories"><b>▦</b>Categories</a>
+  <a href="#tools"><b>⊞</b>Tools</a>
+</nav>
+
 <script>
-function percentage(){
-let a=Number(document.getElementById('p1').value);
-let b=Number(document.getElementById('p2').value);
-if(!Number.isFinite(a)||!Number.isFinite(b)||document.getElementById('p1').value===''||document.getElementById('p2').value===''){
-document.getElementById('r1').textContent='Please enter both values.';
-return;
+function getNumber(id){
+  const value=document.getElementById(id).value.trim();
+  if(value==="") return null;
+  const n=Number(value);
+  return Number.isFinite(n)?n:null;
 }
-document.getElementById('r1').textContent='Result: '+(a*b/100).toLocaleString(undefined,{maximumFractionDigits:4});
+function showResult(id,message,error=false){
+  const el=document.getElementById(id);
+  el.textContent=message;
+  el.classList.toggle("error",error);
+}
+function percentage(){
+  const a=getNumber("p1"),b=getNumber("p2");
+  if(a===null||b===null||a<0){
+    showResult("r1","Please enter valid values.",true);
+    return;
+  }
+  showResult("r1","Result: "+(a*b/100).toLocaleString(undefined,{maximumFractionDigits:4}));
 }
 function profit(){
-let c=Number(document.getElementById('cost').value);
-let s=Number(document.getElementById('selling').value);
-if(document.getElementById('cost').value===''||document.getElementById('selling').value===''||c<0||s<0){
-document.getElementById('r2').textContent='Enter valid prices.';
-return;
-}
-let d=s-c;
-document.getElementById('r2').textContent=d>0?'Profit: '+d.toFixed(2)+' ('+(d/c*100).toFixed(2)+'%)':d<0?'Loss: '+Math.abs(d).toFixed(2):'No profit, no loss.';
-if(c===0)document.getElementById('r2').textContent='Cost price must be greater than zero.';
+  const c=getNumber("cost"),s=getNumber("selling");
+  if(c===null||s===null||c<=0||s<0){
+    showResult("r2","Please enter a cost above zero and a valid selling price.",true);
+    return;
+  }
+  const d=s-c;
+  if(d>0){
+    showResult("r2","Profit: "+d.toFixed(2)+" | Margin: "+(d/s*100).toFixed(2)+"% | Markup: "+(d/c*100).toFixed(2)+"%");
+  }else if(d<0){
+    showResult("r2","Loss: "+Math.abs(d).toFixed(2)+" | Loss: "+(Math.abs(d)/c*100).toFixed(2)+"%");
+  }else{
+    showResult("r2","Break-even: No profit, no loss.");
+  }
 }
 function convert(){
-let v=document.getElementById('length').value;
-let u=Number(document.getElementById('unit').value);
-if(v===''||!Number.isFinite(Number(v))){
-document.getElementById('r3').textContent='Enter a valid value.';
-return;
-}
-document.getElementById('r3').textContent='Result: '+(Number(v)*u).toLocaleString(undefined,{maximumFractionDigits:6})+' meters';
+  const v=getNumber("lengthValue");
+  const u=Number(document.getElementById("unit").value);
+  if(v===null){
+    showResult("r3","Please enter a valid value.",true);
+    return;
+  }
+  showResult("r3","Result: "+(v*u).toLocaleString(undefined,{maximumFractionDigits:6})+" meters");
 }
 function filterTools(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.card').forEach(card=>{
-card.style.display=card.dataset.name.includes(q)?'block':'none';
-});
+  const q=document.getElementById("search").value.toLowerCase().trim();
+  document.querySelectorAll(".tool-card").forEach(card=>{
+    card.style.display=card.dataset.name.includes(q)?"block":"none";
+  });
+  document.getElementById("tools").scrollIntoView({behavior:"smooth",block:"start"});
 }
 </script>
 </body>
