@@ -3,26 +3,25 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="SmartCalc World - Your online calculator hub for finance, business, engineering and everyday calculations.">
-<title>SmartCalc World - Your Online Calculator Hub</title>
+<meta name="description" content="SmartCalc World - Free online calculators for finance, business, engineering, health and everyday life.">
+<title>SmartCalc World | Your Online Calculator Hub</title>
 
 <style>
-:root{
+:root {
   --purple:#7138e8;
-  --pink:#f0449b;
   --blue:#1768ef;
+  --pink:#ee4e9b;
   --ink:#20243a;
   --muted:#85899b;
+  --line:#eceaf3;
   --bg:#fafaff;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{
-  margin:0;
-  background:#fff;
-  color:var(--ink);
+  margin:0;background:white;color:var(--ink);
   font-family:Arial,Helvetica,sans-serif;
 }
 button,input,select{font:inherit}
@@ -32,322 +31,220 @@ a{text-decoration:none;color:inherit}
 
 /* Navigation */
 .nav{
-  height:72px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
+  height:70px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
 }
-.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
+.logo{font-size:22px;font-weight:800;letter-spacing:-.7px}
 .logo span{color:var(--purple)}
-.navlinks{display:flex;align-items:center;gap:27px;font-size:14px;color:#65687a}
+.navlinks{display:flex;gap:25px;font-size:13px;color:#65687a}
 .navlinks a:hover{color:var(--purple)}
 .nav-btn{
-  background:var(--purple);
-  color:white;
-  border:0;
-  border-radius:25px;
-  padding:11px 19px;
-  font-size:13px;
+  border:0;border-radius:25px;padding:11px 18px;
+  background:var(--purple);color:white;font-size:12px;
 }
 
 /* Hero */
 .hero{
-  min-height:300px;
-  border-radius:25px;
-  padding:42px 45px;
-  color:white;
-  background:linear-gradient(115deg,#6632ed,#a23de8 54%,#f04d9b);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-  overflow:hidden;
-  position:relative;
+  border-radius:23px;padding:42px;
+  min-height:285px;color:white;
+  background:linear-gradient(115deg,#6033e9,#a13de8 55%,#f04d9b);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;overflow:hidden;
 }
-.hero-content{max-width:540px;position:relative;z-index:1}
-.hero h1{
-  font-size:clamp(30px,4vw,45px);
-  line-height:1.13;
-  margin:0 0 15px;
-  letter-spacing:-1.4px;
+.hero-content{max-width:570px}
+.hero h1{font-size:clamp(30px,4vw,44px);line-height:1.12;margin:0 0 13px}
+.hero p{font-size:14px;line-height:1.8;color:#f2eaff;max-width:460px}
+.searchbox{
+  display:flex;align-items:center;gap:8px;
+  background:#ffffff28;border:1px solid #ffffff70;
+  border-radius:30px;padding:5px 14px;
+  max-width:370px;margin-top:20px;
 }
-.hero p{font-size:14px;line-height:1.8;color:#f3e9ff;max-width:470px}
-.hero-search{
-  display:flex;
-  align-items:center;
-  background:#ffffff28;
-  border:1px solid #ffffff65;
-  border-radius:30px;
-  padding:5px 13px;
-  max-width:370px;
-  margin-top:23px;
+.searchbox input{
+  width:100%;min-width:0;border:0;outline:0;
+  background:transparent;color:white;padding:10px;
 }
-.hero-search input{
-  background:transparent;
-  border:0;
-  outline:0;
-  width:100%;
-  min-width:0;
-  color:white;
-  padding:10px;
-}
-.hero-search input::placeholder{color:#f2e7ff}
+.searchbox input::placeholder{color:#eee2ff}
 .hero-art{
-  width:245px;
-  height:210px;
-  flex-shrink:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
+  width:205px;height:190px;flex-shrink:0;
+  display:grid;place-items:center;position:relative;
 }
 .calc-art{
-  width:165px;
-  height:185px;
-  border-radius:24px;
-  background:linear-gradient(145deg,#fdfcff,#e4d7ff);
-  transform:rotate(-9deg);
-  box-shadow:0 20px 40px #38147d66;
-  padding:16px;
-  color:#6841d9;
+  width:145px;height:165px;padding:13px;
+  background:linear-gradient(145deg,#fff,#e7ddff);
+  color:#6841d9;border-radius:22px;
+  box-shadow:0 18px 38px #32107855;
+  transform:rotate(-8deg);
 }
 .calc-screen{
-  background:#d9d1ff;
-  height:38px;
-  border-radius:9px;
-  margin-bottom:12px;
-  display:flex;
-  justify-content:flex-end;
-  align-items:center;
-  padding:7px;
-  font-weight:bold;
-  font-size:19px;
+  height:35px;background:#ded5ff;border-radius:8px;
+  display:flex;align-items:center;justify-content:flex-end;
+  padding:8px;font-size:19px;font-weight:bold;margin-bottom:10px;
 }
-.calc-keys{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-}
+.calc-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .calc-keys span{
-  height:27px;
-  border-radius:7px;
-  background:#eee8ff;
-  display:grid;
-  place-items:center;
-  font-weight:bold;
+  background:#eee8ff;border-radius:6px;height:25px;
+  display:grid;place-items:center;font-weight:bold;
 }
-.calc-keys span:nth-child(3n){background:#f2a2c8;color:#fff}
-.float-icon{
-  position:absolute;
-  font-size:29px;
-  background:#ffffff32;
-  border:1px solid #ffffff55;
-  border-radius:14px;
-  padding:9px;
+.calc-keys span:nth-child(3n){background:#ee9bc5;color:white}
+.float{
+  position:absolute;background:#ffffff35;
+  border:1px solid #ffffff65;border-radius:12px;
+  padding:9px;font-size:25px;
 }
-.float-one{top:4px;right:0}
-.float-two{bottom:12px;left:0}
+.float.one{top:0;right:0}
+.float.two{bottom:0;left:0}
 
 /* Sections */
-.section{padding:38px 0 5px}
+.section{padding:34px 0 5px}
 .section-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:22px;
+  display:flex;align-items:center;
+  justify-content:space-between;margin-bottom:19px;
 }
-.section-head h2{font-size:22px;margin:0 0 6px}
+.section-head h2{font-size:21px;margin:0 0 6px}
 .section-head p{font-size:12px;color:var(--muted);margin:0}
 .view-all{font-size:12px;color:var(--purple);font-weight:bold}
-.popular{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
+.popular,.categories{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:13px;
 }
-.popular-item{
-  text-align:center;
-  padding:18px 10px;
-  border:1px solid #f0edf7;
-  border-radius:15px;
-  background:#fff;
+.popular-item,.category-card{
+  text-align:center;border:1px solid var(--line);
+  border-radius:15px;padding:17px 9px;background:white;
   transition:.2s;
 }
-.popular-item:hover{
+.popular-item:hover,.category-card:hover{
   transform:translateY(-3px);
   box-shadow:0 8px 22px #36215d12;
 }
 .round-icon{
-  width:48px;height:48px;
-  border-radius:15px;
-  display:grid;
-  place-items:center;
-  font-size:23px;
-  margin:0 auto 11px;
+  width:45px;height:45px;border-radius:14px;
+  display:grid;place-items:center;font-size:22px;
+  margin:0 auto 10px;
 }
 .popular-item strong{font-size:12px;display:block}
-.popular-item small{color:var(--muted);font-size:11px}
-
-/* Categories */
-.categories{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
-}
-.category-card{
-  border:1px solid #efedf5;
-  border-radius:15px;
-  padding:20px 10px;
-  text-align:center;
-  background:#fff;
-}
-.category-card .round-icon{width:43px;height:43px}
-.category-card h3{font-size:13px;margin:8px 0 5px}
+.popular-item small{font-size:10px;color:var(--muted)}
+.category-card h3{font-size:13px;margin:7px 0 5px}
 .category-card p{font-size:11px;color:var(--muted);margin:0}
 
-/* Calculator area */
-.tools-area{padding-top:42px}
+/* Advertisement: hidden until an approved ad is actually loaded */
+.ad-slot{
+  display:none;
+  width:100%;
+  max-width:970px;
+  min-height:0;
+  margin:22px auto;
+  text-align:center;
+  overflow:hidden;
+}
+.ad-slot.ad-ready{
+  display:block;
+  min-height:90px;
+}
+.ad-label{
+  display:block;font-size:10px;color:#a0a0aa;
+  margin-bottom:5px;
+  letter-spacing:.5px;
+}
+.ad-slot ins{display:block;max-width:100%;overflow:hidden}
+
+/* Calculator cards */
+.tools-area{padding-top:37px}
 .tool-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:17px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
 }
 .tool-card{
-  background:#fff;
-  border:1px solid #eaeaf1;
-  border-radius:17px;
-  padding:21px;
-  box-shadow:0 4px 16px #24204b08;
-  scroll-margin-top:20px;
+  border:1px solid var(--line);border-radius:16px;
+  padding:20px;background:white;
+  box-shadow:0 4px 15px #25204b08;
+  scroll-margin-top:15px;min-width:0;
 }
-.tool-icon{font-size:24px;margin-bottom:10px}
-.tool-card h3{font-size:17px;margin:0 0 7px}
-.tool-card>p{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 16px}
-label{display:block;font-size:12px;font-weight:600;margin:11px 0 6px}
+.tool-icon{font-size:24px;margin-bottom:9px}
+.tool-card h3{font-size:16px;margin:0 0 7px}
+.tool-card>p{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 14px}
+label{display:block;font-size:12px;font-weight:600;margin:10px 0 5px}
 .tool-card input,.tool-card select{
-  width:100%;
-  padding:12px;
-  border:1px solid #e1e2ec;
-  border-radius:9px;
-  background:#fbfbfe;
-  outline:none;
-  font-size:14px;
-  min-width:0;
+  width:100%;min-width:0;padding:11px;
+  border:1px solid #e1e2ec;border-radius:8px;
+  background:#fbfbfe;outline:none;font-size:13px;
 }
 .tool-card input:focus,.tool-card select:focus{border-color:var(--purple)}
 .calc-button{
-  width:100%;
-  padding:13px;
-  margin-top:14px;
-  border:0;
-  color:#fff;
-  border-radius:9px;
+  width:100%;border:0;border-radius:8px;
   background:linear-gradient(100deg,#6540e8,#8c49e8);
-  font-weight:bold;
-  font-size:13px;
+  color:white;padding:12px;margin-top:13px;
+  font-size:12px;font-weight:bold;
 }
 .calc-button:hover{opacity:.9}
 .result{
-  margin-top:12px;
-  padding:12px;
-  background:#f1edff;
-  color:#6536cb;
-  min-height:42px;
-  border-radius:9px;
-  font-size:13px;
-  font-weight:bold;
-  overflow-wrap:anywhere;
+  margin-top:11px;padding:11px;
+  background:#f1edff;color:#6536cb;
+  border-radius:8px;min-height:39px;
+  font-size:12px;font-weight:bold;
+  line-height:1.6;overflow-wrap:anywhere;
 }
-.result.error{background:#fff0f1;color:#c02645}
+.result.error{background:#fff0f1;color:#bf2645}
+.no-results{
+  display:none;text-align:center;padding:30px;
+  color:var(--muted);font-size:13px;
+}
 
-/* Custom banner */
+/* CTA and footer */
 .custom-banner{
-  margin:38px 0;
-  padding:25px;
-  border-radius:17px;
-  background:linear-gradient(105deg,#1264e8,#247df7);
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
+  margin:34px 0;padding:25px;border-radius:16px;
+  color:white;background:linear-gradient(105deg,#1768e8,#3783f5);
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
 }
-.custom-banner h2{font-size:20px;margin:0 0 8px}
-.custom-banner p{font-size:12px;color:#e2edff;margin:0}
+.custom-banner h2{font-size:19px;margin:0 0 7px}
+.custom-banner p{font-size:12px;color:#e1ecff;margin:0}
 .custom-banner a{
-  background:white;color:#1768e9;
-  padding:12px 17px;border-radius:9px;
-  font-size:12px;font-weight:bold;white-space:nowrap;
+  padding:12px 16px;background:white;color:#1768e8;
+  border-radius:8px;font-size:12px;font-weight:bold;
+  white-space:nowrap;
 }
-
-/* Footer */
 footer{
-  background:#f7f6fc;
-  padding:32px 20px 80px;
-  text-align:center;
-  color:#77788b;
-  font-size:12px;
+  background:#f7f6fc;text-align:center;
+  padding:30px 20px 85px;color:#77788b;font-size:12px;
 }
 footer strong{font-size:19px;color:#27223e}
 footer p{line-height:1.8}
 footer a{margin:0 8px;color:#6340c8}
-
-/* Mobile bottom navigation */
 .bottom-nav{display:none}
 
-/* Responsive */
+/* Mobile */
 @media(max-width:800px){
   .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero-art{width:180px}
-  .hero{padding:32px}
+  .hero-art{width:165px}
+  .hero{padding:30px}
 }
 @media(max-width:560px){
-  .wrap{padding:0 15px}
+  .wrap{padding:0 14px}
   .nav{height:61px}
-  .logo{font-size:19px}
+  .logo{font-size:18px}
   .navlinks{display:none}
-  .nav-btn{padding:9px 13px;font-size:11px}
-  .hero{
-    min-height:245px;
-    border-radius:18px;
-    padding:27px 21px;
-    display:block;
-  }
-  .hero h1{font-size:30px;max-width:290px}
-  .hero p{font-size:12px;max-width:290px}
-  .hero-search{max-width:100%;margin-top:18px}
+  .nav-btn{padding:9px 12px;font-size:11px}
+  .hero{padding:26px 20px;min-height:235px;border-radius:18px}
+  .hero h1{font-size:30px}
+  .hero p{font-size:12px}
   .hero-art{display:none}
-  .section{padding-top:29px}
-  .section-head h2{font-size:19px}
-  .popular{grid-template-columns:repeat(2,1fr);gap:10px}
-  .popular-item{padding:14px 7px}
-  .categories{grid-template-columns:repeat(2,1fr);gap:10px}
-  .category-card{padding:15px 7px}
-  .tool-grid{grid-template-columns:1fr;gap:13px}
-  .tool-card{padding:19px}
-  .custom-banner{padding:19px;align-items:flex-start;flex-direction:column}
-  .custom-banner h2{font-size:18px}
+  .searchbox{max-width:100%}
+  .section{padding-top:27px}
+  .section-head h2{font-size:18px}
+  .popular,.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .popular-item,.category-card{padding:14px 7px}
+  .tool-grid{grid-template-columns:1fr;gap:12px}
+  .tool-card{padding:18px}
+  .custom-banner{flex-direction:column;align-items:flex-start;padding:19px}
   footer{padding-bottom:95px}
   .bottom-nav{
-    display:flex;
-    position:fixed;
-    bottom:0;left:0;right:0;
-    height:66px;
-    background:#fff;
-    border-top:1px solid #eeeaf5;
-    justify-content:space-around;
-    align-items:center;
-    z-index:10;
-    box-shadow:0 -4px 15px #1a17420a;
+    display:flex;position:fixed;bottom:0;left:0;right:0;
+    height:64px;background:white;border-top:1px solid var(--line);
+    justify-content:space-around;align-items:center;
+    z-index:20;box-shadow:0 -4px 15px #1a17420a;
   }
   .bottom-nav a{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:4px;
-    font-size:10px;
-    color:#77778a;
-    min-width:50px;
+    display:flex;flex-direction:column;align-items:center;
+    gap:3px;font-size:10px;color:#77778a;
   }
   .bottom-nav b{font-size:20px;font-weight:normal}
   .bottom-nav a.active{color:var(--purple)}
@@ -361,31 +258,32 @@ footer a{margin:0 8px;color:#6340c8}
 
 <body>
 <div class="wrap">
-<nav class="nav">
+
+<header class="nav">
   <a class="logo" href="#">Smart<span>Calc</span> World</a>
-  <div class="navlinks">
+  <nav class="navlinks">
     <a href="#">Home</a>
     <a href="#popular">Popular</a>
     <a href="#categories">Categories</a>
     <a href="#tools">All Tools</a>
-  </div>
+  </nav>
   <a class="nav-btn" href="#tools">Explore Tools</a>
-</nav>
+</header>
 
 <section class="hero">
   <div class="hero-content">
     <h1>Your Online<br>Calculator Hub</h1>
     <p>Powerful, fast and easy-to-use calculators for finance, business, engineering and everyday life.</p>
-    <div class="hero-search">
+    <div class="searchbox">
       <span>⌕</span>
       <input id="search" type="search"
-       placeholder="Search calculators..."
-       oninput="filterTools()">
+        placeholder="Search calculators..."
+        oninput="filterTools()">
     </div>
   </div>
   <div class="hero-art" aria-hidden="true">
-    <span class="float-icon float-one">％</span>
-    <span class="float-icon float-two">💰</span>
+    <span class="float one">％</span>
+    <span class="float two">💰</span>
     <div class="calc-art">
       <div class="calc-screen">123</div>
       <div class="calc-keys">
@@ -398,6 +296,12 @@ footer a{margin:0 8px;color:#6340c8}
   </div>
 </section>
 
+<!-- Ad location 1: below hero. Hidden until ad is configured. -->
+<div class="ad-slot" id="ad-top">
+  <span class="ad-label">ADVERTISEMENT</span>
+  <div id="ad-top-content"></div>
+</div>
+
 <section class="section" id="popular">
   <div class="section-head">
     <div>
@@ -408,24 +312,20 @@ footer a{margin:0 8px;color:#6340c8}
   </div>
   <div class="popular">
     <a class="popular-item" href="#profit">
-      <div class="round-icon" style="background:#e7efff;color:#3471e5">🏦</div>
-      <strong>Profit & Loss</strong>
-      <small>Business Calculator</small>
+      <div class="round-icon" style="background:#e7efff">🏦</div>
+      <strong>Profit & Loss</strong><small>Business</small>
     </a>
     <a class="popular-item" href="#percentage">
-      <div class="round-icon" style="background:#fff0e8;color:#ed8750">％</div>
-      <strong>Percentage</strong>
-      <small>Percentage Calculator</small>
+      <div class="round-icon" style="background:#fff0e8">％</div>
+      <strong>Percentage</strong><small>Finance</small>
     </a>
-    <a class="popular-item" href="#length">
-      <div class="round-icon" style="background:#eeeaff;color:#7959d8">📏</div>
-      <strong>Length Converter</strong>
-      <small>Unit Converter</small>
+    <a class="popular-item" href="#bmi">
+      <div class="round-icon" style="background:#ffedf3">❤️</div>
+      <strong>BMI Calculator</strong><small>Health</small>
     </a>
-    <a class="popular-item" href="#tools">
-      <div class="round-icon" style="background:#ffeaf4;color:#dc5895">＋</div>
-      <strong>More Tools</strong>
-      <small>Explore Calculators</small>
+    <a class="popular-item" href="#loan">
+      <div class="round-icon" style="background:#eeeaff">💰</div>
+      <strong>Loan EMI</strong><small>Finance</small>
     </a>
   </div>
 </section>
@@ -434,74 +334,79 @@ footer a{margin:0 8px;color:#6340c8}
   <div class="section-head">
     <div>
       <h2>Calculator Categories</h2>
-      <p>Choose a category to explore useful tools</p>
+      <p>Useful tools for everyday life and work</p>
     </div>
   </div>
   <div class="categories">
     <a class="category-card" href="#tools">
       <div class="round-icon" style="background:#fff0e9">💰</div>
-      <h3>Financial Calculators</h3>
-      <p>Money & percentages</p>
+      <h3>Financial</h3><p>Money & interest</p>
     </a>
     <a class="category-card" href="#tools">
       <div class="round-icon" style="background:#ffedf3">📈</div>
-      <h3>Business Calculators</h3>
-      <p>Profit & business</p>
+      <h3>Business</h3><p>Profit & pricing</p>
     </a>
     <a class="category-card" href="#tools">
       <div class="round-icon" style="background:#efedff">📐</div>
-      <h3>Engineering Tools</h3>
-      <p>Units & measurements</p>
+      <h3>Engineering</h3><p>Units & measurements</p>
     </a>
     <a class="category-card" href="#tools">
       <div class="round-icon" style="background:#fff5df">🧮</div>
-      <h3>Math Calculators</h3>
-      <p>Everyday mathematics</p>
+      <h3>Everyday Tools</h3><p>Daily calculations</p>
     </a>
   </div>
 </section>
+
+<!-- Ad location 2: before calculator list -->
+<div class="ad-slot" id="ad-middle">
+  <span class="ad-label">ADVERTISEMENT</span>
+  <div id="ad-middle-content"></div>
+</div>
 
 <section class="tools-area" id="tools">
   <div class="section-head">
     <div>
       <h2>All Calculators</h2>
-      <p>Simple tools, accurate results</p>
+      <p>15 free tools in one place</p>
     </div>
   </div>
 
   <div class="tool-grid">
 
-    <section class="tool-card" id="percentage" data-name="percentage calculator finance math">
+    <!-- 1 Percentage -->
+    <section class="tool-card" id="percentage" data-name="percentage finance math">
       <div class="tool-icon">％</div>
       <h3>Percentage Calculator</h3>
-      <p>Calculate any percentage of an amount.</p>
+      <p>Calculate a percentage of any amount.</p>
       <label for="p1">Amount</label>
       <input type="number" id="p1" placeholder="Enter amount">
       <label for="p2">Percentage (%)</label>
       <input type="number" id="p2" placeholder="Enter percentage">
-      <button class="calc-button" onclick="percentage()">Calculate Now →</button>
+      <button class="calc-button" onclick="percentage()">Calculate</button>
       <div class="result" id="r1" aria-live="polite">Your result will appear here</div>
     </section>
 
-    <section class="tool-card" id="profit" data-name="profit loss calculator business finance">
+    <!-- 2 Profit loss -->
+    <section class="tool-card" id="profit" data-name="profit loss business finance">
       <div class="tool-icon">📈</div>
       <h3>Profit & Loss Calculator</h3>
-      <p>Calculate business profit, loss and percentage.</p>
+      <p>Calculate profit, loss and percentage.</p>
       <label for="cost">Cost Price</label>
-      <input type="number" id="cost" placeholder="Enter cost price">
+      <input type="number" id="cost" placeholder="Cost price">
       <label for="selling">Selling Price</label>
-      <input type="number" id="selling" placeholder="Enter selling price">
-      <button class="calc-button" onclick="profit()">Calculate Now →</button>
+      <input type="number" id="selling" placeholder="Selling price">
+      <button class="calc-button" onclick="profit()">Calculate</button>
       <div class="result" id="r2" aria-live="polite">Your result will appear here</div>
     </section>
 
-    <section class="tool-card" id="length" data-name="length converter engineering unit">
+    <!-- 3 Length -->
+    <section class="tool-card" id="length" data-name="length converter engineering">
       <div class="tool-icon">📏</div>
       <h3>Length Converter</h3>
-      <p>Convert different units into meters.</p>
-      <label for="lengthValue">Enter Value</label>
+      <p>Convert length into meters.</p>
+      <label for="lengthValue">Value</label>
       <input type="number" id="lengthValue" placeholder="Enter value">
-      <label for="unit">Select Unit</label>
+      <label for="unit">Unit</label>
       <select id="unit">
         <option value="1">Meter</option>
         <option value="0.01">Centimeter</option>
@@ -509,19 +414,233 @@ footer a{margin:0 8px;color:#6340c8}
         <option value="0.0254">Inch</option>
         <option value="0.3048">Foot</option>
       </select>
-      <button class="calc-button" onclick="convert()">Convert Now →</button>
+      <button class="calc-button" onclick="convertLength()">Convert</button>
       <div class="result" id="r3" aria-live="polite">Your result will appear here</div>
     </section>
 
+    <!-- 4 BMI -->
+    <section class="tool-card" id="bmi" data-name="bmi body mass index health weight height">
+      <div class="tool-icon">❤️</div>
+      <h3>BMI Calculator</h3>
+      <p>Estimate Body Mass Index using height and weight.</p>
+      <label for="bmiWeight">Weight (kg)</label>
+      <input type="number" id="bmiWeight" placeholder="e.g. 65" min="1">
+      <label for="bmiHeight">Height (cm)</label>
+      <input type="number" id="bmiHeight" placeholder="e.g. 170" min="1">
+      <button class="calc-button" onclick="bmiCalc()">Calculate BMI</button>
+      <div class="result" id="r4" aria-live="polite">Your result will appear here</div>
+    </section>
+
+    <!-- 5 Age -->
+    <section class="tool-card" id="age" data-name="age birthday date calculator">
+      <div class="tool-icon">🎂</div>
+      <h3>Age Calculator</h3>
+      <p>Find your age in years, months and days.</p>
+      <label for="birthDate">Date of Birth</label>
+      <input type="date" id="birthDate">
+      <button class="calc-button" onclick="ageCalc()">Calculate Age</button>
+      <div class="result" id="r5" aria-live="polite">Your result will appear here</div>
+    </section>
+
+    <!-- 6 Discount -->
+    <section class="tool-card" id="discount" data-name="discount sale price business shopping">
+      <div class="tool-icon">🏷️</div>
+      <h3>Discount Calculator</h3>
+      <p>Find the final price after a discount.</p>
+      <label for="discountPrice">Original Price</label>
+      <input type="number" id="discountPrice" placeholder="Original price">
+      <label for="discountRate">Discount (%)</label>
+      <input type="number" id="discountRate" placeholder="e.g. 15">
+      <button class="calc-button" onclick="discountCalc()">Calculate</button>
+      <div class="result" id="r6" aria-live="polite">Your result will appear here</div>
+    </section>
+
+    <!-- 7 Loan EMI -->
+    <section class="tool-card" id="loan" data-name="loan emi monthly installment finance interest">
+      <div class="tool-icon">🏦</div>
+      <h3>Loan EMI Calculator</h3>
+      <p>Estimate monthly loan repayments.</p>
+      <label for="loanAmount">Loan Amount</label>
+      <input type="number" id="loanAmount" placeholder="Loan amount">
+      <label for="loanRate">Annual Interest (%)</label>
+      <input type="number" id="loanRate" placeholder="Annual interest">
+      <label for="loanYears">Duration (years)</label>
+      <input type="number" id="loanYears" placeholder="Number of years">
+      <button class="calc-button" onclick="loanCalc()">Calculate EMI</button>
+      <div class="result" id="r7" aria-live="polite">Your result will appear here</div>
+    </section>
+
+    <!-- 8 Compound interest -->
+    <section class="tool-card" id="compound" data-name="compound interest savings investment finance">
+      <div class="tool-icon">💹</div>
+      <h3>Compound Interest</h3>
+      <p>Estimate growth with compound interest.</p>
+      <label for="principal">Initial Amount</label>
+      <input type="number" id="principal" placeholder="Principal">
+      <label for="interestRate">Annual Rate (%)</label>
+      <input type="number" id="interestRate" placeholder="Interest rate">
+      <label for="compoundYears">Years</label>
+      <input type="number" id="compoundYears" placeholder="Years">
+      <label for="frequency">Compounding</label>
+      <select id="frequency">
+        <option value="1">Yearly</option>
+        <option value="2">Half-yearly</option>
+        <option value="4">Quarterly</option>
+        <option value="12">Monthly</option>
+      </select>
+      <button class="calc-button" onclick="compoundCalc()">Calculate</button>
+      <div class="result" id="r8" aria-live="polite">Your result will appear here</div>
+    </section>
+
+    <!-- 9 Date difference -->
+    <section class="tool-card" id="date" data-name="date difference days calendar time">
+      <div class="tool-icon">📅</div>
+      <h3>Date Calculator</h3>
+      <p>Find the number of days between two dates.</p>
+      <label for="date1">Start Date</label>
+      <input type="date" id="date1">
+      <label for="date2">End Date</label>
+      <input type="date" id="date2">
+      <button class="calc-button" onclick="dateCalc()">Calculate Days</button>
+      <div class="result" id="r9" aria-live="polite">Your result will appear here</div>
+    </section>
+
+    <!-- 10 Temperature -->
+    <section class="tool-card" id="temperature" data-name="temperature converter celsius fahrenheit kelvin">
+      <div class="tool-icon">🌡️</div>
+      <h3>Temperature Converter</h3>
+      <p>Convert Celsius, Fahrenheit and Kelvin.</p>
+      <label for="tempValue">Temperature</label>
+      <input type="number" id="tempValue" placeholder="Enter temperature">
+      <label for="tempFrom">From</label>
+      <select id="tempFrom">
+        <option value="C">Celsius</option>
+        <option value="F">Fahrenheit</option>
+        <option value="K">Kelvin</option>
+      </select>
+      <label for="tempTo">To</label>
+      <select id="tempTo">
+        <option value="F">Fahrenheit</option>
+        <option value="C">Celsius</option>
+        <option value="K">Kelvin</option>
+      </select>
+      <button class="calc-button" onclick="tempCalc()">Convert</button>
+      <div class="result" id="r10" aria-live="polite">Your result will appear here</div>
+    </section>
+
+    <!-- 11 Weight -->
+    <section class="tool-card" id="weight" data-name="weight converter kg gram pound ounce">
+      <div class="tool-icon">⚖️</div>
+      <h3>Weight Converter</h3>
+      <p>Convert kg, grams, pounds and ounces.</p>
+      <label for="weightValue">Value</label>
+      <input type="number" id="weightValue" placeholder="Enter weight">
+      <label for="weightFrom">From</label>
+      <select id="weightFrom">
+        <option value="kg">Kilogram</option>
+        <option value="g">Gram</option>
+        <option value="lb">Pound</option>
+        <option value="oz">Ounce</option>
+      </select>
+      <label for="weightTo">To</label>
+      <select id="weightTo">
+        <option value="g">Gram</option>
+        <option value="kg">Kilogram</option>
+        <option value="lb">Pound</option>
+        <option value="oz">Ounce</option>
+      </select>
+      <button class="calc-button" onclick="weightCalc()">Convert</button>
+      <div class="result" id="r11" aria-live="polite">Your result will appear here</div>
+    </section>
+
+    <!-- 12 Area -->
+    <section class="tool-card" id="area" data-name="area calculator land square feet meter engineering">
+      <div class="tool-icon">📐</div>
+      <h3>Area Calculator</h3>
+      <p>Calculate rectangular area in different units.</p>
+      <label for="areaLength">Length (meter)</label>
+      <input type="number" id="areaLength" placeholder="Length">
+      <label for="areaWidth">Width (meter)</label>
+      <input type="number" id="areaWidth" placeholder="Width">
+      <button class="calc-button" onclick="areaCalc()">Calculate Area</button>
+      <div class="result" id="r12" aria-live="polite">Your result will appear here</div>
+    </section>
+
+    <!-- 13 Electricity -->
+    <section class="tool-card" id="electricity" data-name="electricity bill cost unit kwh engineering">
+      <div class="tool-icon">⚡</div>
+      <h3>Electricity Cost</h3>
+      <p>Estimate electricity cost from energy usage.</p>
+      <label for="power">Power (Watt)</label>
+      <input type="number" id="power" placeholder="Appliance wattage">
+      <label for="hours">Usage per day (hours)</label>
+      <input type="number" id="hours" placeholder="Hours per day">
+      <label for="days">Number of days</label>
+      <input type="number" id="days" placeholder="Days">
+      <label for="unitPrice">Cost per kWh</label>
+      <input type="number" id="unitPrice" placeholder="Your electricity rate">
+      <button class="calc-button" onclick="electricityCalc()">Calculate Cost</button>
+      <div class="result" id="r13" aria-live="polite">Your result will appear here</div>
+    </section>
+
+    <!-- 14 Data -->
+    <section class="tool-card" id="data" data-name="data storage converter kb mb gb tb computer">
+      <div class="tool-icon">💾</div>
+      <h3>Data Storage Converter</h3>
+      <p>Convert digital storage units using binary units.</p>
+      <label for="dataValue">Value</label>
+      <input type="number" id="dataValue" placeholder="Enter value">
+      <label for="dataFrom">From</label>
+      <select id="dataFrom">
+        <option value="B">Byte</option>
+        <option value="KB">KB</option>
+        <option value="MB">MB</option>
+        <option value="GB">GB</option>
+        <option value="TB">TB</option>
+      </select>
+      <label for="dataTo">To</label>
+      <select id="dataTo">
+        <option value="MB">MB</option>
+        <option value="B">Byte</option>
+        <option value="KB">KB</option>
+        <option value="GB">GB</option>
+        <option value="TB">TB</option>
+      </select>
+      <button class="calc-button" onclick="dataCalc()">Convert</button>
+      <div class="result" id="r14" aria-live="polite">Your result will appear here</div>
+    </section>
+
+    <!-- 15 Fuel -->
+    <section class="tool-card" id="fuel" data-name="fuel cost mileage petrol diesel car travel">
+      <div class="tool-icon">⛽</div>
+      <h3>Fuel Cost Calculator</h3>
+      <p>Estimate trip fuel use and total cost.</p>
+      <label for="distance">Distance (km)</label>
+      <input type="number" id="distance" placeholder="Trip distance">
+      <label for="mileage">Mileage (km per litre)</label>
+      <input type="number" id="mileage" placeholder="Vehicle mileage">
+      <label for="fuelPrice">Fuel price per litre</label>
+      <input type="number" id="fuelPrice" placeholder="Price per litre">
+      <button class="calc-button" onclick="fuelCalc()">Calculate Fuel Cost</button>
+      <div class="result" id="r15" aria-live="polite">Your result will appear here</div>
+    </section>
+
   </div>
+  <div class="no-results" id="noResults">No calculator found. Try another search.</div>
 </section>
+
+<!-- Ad location 3: after calculator list -->
+<div class="ad-slot" id="ad-bottom">
+  <span class="ad-label">ADVERTISEMENT</span>
+  <div id="ad-bottom-content"></div>
+</div>
 
 <section class="custom-banner">
   <div>
     <h2>Smart Calculations, Made Easy</h2>
-    <p>Discover simple tools to save your time every day.</p>
+    <p>Useful tools to save your time every day.</p>
   </div>
-  <a href="#tools">Explore Calculators →</a>
+  <a href="#tools">Explore Tools →</a>
 </section>
 </div>
 
@@ -544,55 +663,211 @@ footer a{margin:0 8px;color:#6340c8}
 </nav>
 
 <script>
-function getNumber(id){
-  const value=document.getElementById(id).value.trim();
-  if(value==="") return null;
-  const n=Number(value);
+"use strict";
+
+function num(id){
+  const v=document.getElementById(id).value.trim();
+  if(v==="")return null;
+  const n=Number(v);
   return Number.isFinite(n)?n:null;
 }
-function showResult(id,message,error=false){
+function result(id,msg,error=false){
   const el=document.getElementById(id);
-  el.textContent=message;
+  el.textContent=msg;
   el.classList.toggle("error",error);
 }
-function percentage(){
-  const a=getNumber("p1"),b=getNumber("p2");
-  if(a===null||b===null||a<0){
-    showResult("r1","Please enter valid values.",true);
-    return;
-  }
-  showResult("r1","Result: "+(a*b/100).toLocaleString(undefined,{maximumFractionDigits:4}));
+function fmt(n,d=2){
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:d});
 }
+function valid(values){
+  return values.every(v=>v!==null&&Number.isFinite(v));
+}
+function positive(values){
+  return values.every(v=>v!==null&&v>0&&Number.isFinite(v));
+}
+
+// 1. Percentage
+function percentage(){
+  const a=num("p1"),b=num("p2");
+  if(!valid([a,b])||a<0){
+    result("r1","Enter valid non-negative amount and percentage.",true);return;
+  }
+  result("r1","Result: "+fmt(a*b/100,4));
+}
+
+// 2. Profit & Loss
 function profit(){
-  const c=getNumber("cost"),s=getNumber("selling");
-  if(c===null||s===null||c<=0||s<0){
-    showResult("r2","Please enter a cost above zero and a valid selling price.",true);
-    return;
+  const c=num("cost"),s=num("selling");
+  if(!valid([c,s])||c<=0||s<0){
+    result("r2","Enter a cost above zero and a valid selling price.",true);return;
   }
   const d=s-c;
   if(d>0){
-    showResult("r2","Profit: "+d.toFixed(2)+" | Margin: "+(d/s*100).toFixed(2)+"% | Markup: "+(d/c*100).toFixed(2)+"%");
+    result("r2","Profit: "+fmt(d)+" | Margin: "+fmt(d/s*100)+"% | Markup: "+fmt(d/c*100)+"%");
   }else if(d<0){
-    showResult("r2","Loss: "+Math.abs(d).toFixed(2)+" | Loss: "+(Math.abs(d)/c*100).toFixed(2)+"%");
+    result("r2","Loss: "+fmt(-d)+" | Loss rate: "+fmt(-d/c*100)+"%");
   }else{
-    showResult("r2","Break-even: No profit, no loss.");
+    result("r2","Break-even: No profit, no loss.");
   }
 }
-function convert(){
-  const v=getNumber("lengthValue");
-  const u=Number(document.getElementById("unit").value);
-  if(v===null){
-    showResult("r3","Please enter a valid value.",true);
-    return;
+
+// 3. Length to meter
+function convertLength(){
+  const v=num("lengthValue"),u=Number(document.getElementById("unit").value);
+  if(v===null||!Number.isFinite(v)){
+    result("r3","Enter a valid value.",true);return;
   }
-  showResult("r3","Result: "+(v*u).toLocaleString(undefined,{maximumFractionDigits:6})+" meters");
+  result("r3","Result: "+fmt(v*u,6)+" meters");
 }
+
+// 4. BMI
+function bmiCalc(){
+  const w=num("bmiWeight"),h=num("bmiHeight");
+  if(!positive([w,h])){
+    result("r4","Enter valid height and weight above zero.",true);return;
+  }
+  const bmi=w/((h/100)**2);
+  let category;
+  if(bmi<18.5)category="Underweight";
+  else if(bmi<25)category="Healthy weight";
+  else if(bmi<30)category="Overweight";
+  else category="Obesity range";
+  result("r4","BMI: "+fmt(bmi)+" | "+category+". Adult screening guide only.");
+}
+
+// 5. Age
+function ageCalc(){
+  const value=document.getElementById("birthDate").value;
+  if(!value){result("r5","Select your date of birth.",true);return;}
+  const birth=new Date(value+"T00:00:00");
+  const today=new Date();
+  today.setHours(0,0,0,0);
+  if(isNaN(birth)||birth>today){result("r5","Birth date cannot be in the future.",true);return;}
+  let y=today.getFullYear()-birth.getFullYear();
+  let m=today.getMonth()-birth.getMonth();
+  let d=today.getDate()-birth.getDate();
+  if(d<0){
+    m--;
+    d+=new Date(today.getFullYear(),today.getMonth(),0).getDate();
+  }
+  if(m<0){y--;m+=12;}
+  result("r5",y+" years, "+m+" months, "+d+" days");
+}
+
+// 6. Discount
+function discountCalc(){
+  const p=num("discountPrice"),r=num("discountRate");
+  if(!valid([p,r])||p<0||r<0||r>100){
+    result("r6","Enter a valid price and discount from 0 to 100%.",true);return;
+  }
+  const save=p*r/100;
+  result("r6","Discount: "+fmt(save)+" | Final price: "+fmt(p-save));
+}
+
+// 7. Loan EMI
+function loanCalc(){
+  const p=num("loanAmount"),rate=num("loanRate"),years=num("loanYears");
+  if(!positive([p,years])||rate===null||rate<0){
+    result("r7","Enter a valid amount, rate and duration.",true);return;
+  }
+  const n=years*12,r=rate/1200;
+  const emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  result("r7","Monthly EMI: "+fmt(emi)+" | Total: "+fmt(emi*n)+" | Interest: "+fmt(emi*n-p));
+}
+
+// 8. Compound Interest
+function compoundCalc(){
+  const p=num("principal"),rate=num("interestRate"),years=num("compoundYears");
+  const f=Number(document.getElementById("frequency").value);
+  if(!positive([p,years])||rate===null||rate<0){
+    result("r8","Enter a valid principal, non-negative rate and years.",true);return;
+  }
+  const amount=p*Math.pow(1+rate/(100*f),f*years);
+  result("r8","Final amount: "+fmt(amount)+" | Interest earned: "+fmt(amount-p));
+}
+
+// 9. Date difference
+function dateCalc(){
+  const a=document.getElementById("date1").value;
+  const b=document.getElementById("date2").value;
+  if(!a||!b){result("r9","Select both dates.",true);return;}
+  const start=Date.parse(a+"T00:00:00Z");
+  const end=Date.parse(b+"T00:00:00Z");
+  const days=Math.abs(end-start)/86400000;
+  if(!Number.isFinite(days)){result("r9","Invalid dates.",true);return;}
+  result("r9",fmt(days,0)+" days difference. Inclusive count: "+fmt(days+1,0)+" days.");
+}
+
+// 10. Temperature
+function tempCalc(){
+  const v=num("tempValue");
+  const from=document.getElementById("tempFrom").value;
+  const to=document.getElementById("tempTo").value;
+  if(v===null){result("r10","Enter a valid temperature.",true);return;}
+  let c=from==="C"?v:from==="F"?(v-32)*5/9:v-273.15;
+  if(c< -273.15){result("r10","Temperature cannot be below absolute zero.",true);return;}
+  const out=to==="C"?c:to==="F"?c*9/5+32:c+273.15;
+  result("r10","Result: "+fmt(out,4)+" °"+to);
+}
+
+// 11. Weight
+function weightCalc(){
+  const v=num("weightValue");
+  const from=document.getElementById("weightFrom").value;
+  const to=document.getElementById("weightTo").value;
+  if(v===null||v<0){result("r11","Enter a valid non-negative weight.",true);return;}
+  const factor={kg:1,g:.001,lb:.45359237,oz:.028349523125};
+  result("r11","Result: "+fmt(v*factor[from]/factor[to],6)+" "+to);
+}
+
+// 12. Area
+function areaCalc(){
+  const l=num("areaLength"),w=num("areaWidth");
+  if(!positive([l,w])){result("r12","Enter valid length and width above zero.",true);return;}
+  const m2=l*w;
+  result("r12","Area: "+fmt(m2,4)+" m² | "+fmt(m2*10.7639104,2)+" ft² | "+fmt(m2/40.4685642,4)+" decimal");
+}
+
+// 13. Electricity cost
+function electricityCalc(){
+  const power=num("power"),hours=num("hours"),days=num("days"),price=num("unitPrice");
+  if(!positive([power,hours,days])||price===null||price<0||hours>24){
+    result("r13","Enter valid values. Daily usage cannot exceed 24 hours.",true);return;
+  }
+  const kwh=power*hours*days/1000;
+  result("r13","Energy: "+fmt(kwh,3)+" kWh | Estimated cost: "+fmt(kwh*price));
+}
+
+// 14. Data storage (binary units)
+function dataCalc(){
+  const v=num("dataValue");
+  const from=document.getElementById("dataFrom").value;
+  const to=document.getElementById("dataTo").value;
+  if(v===null||v<0){result("r14","Enter a valid non-negative value.",true);return;}
+  const factor={B:1,KB:1024,MB:1048576,GB:1073741824,TB:1099511627776};
+  result("r14","Result: "+fmt(v*factor[from]/factor[to],6)+" "+to);
+}
+
+// 15. Fuel cost
+function fuelCalc(){
+  const d=num("distance"),m=num("mileage"),p=num("fuelPrice");
+  if(!positive([d,m])||p===null||p<0){
+    result("r15","Enter valid distance, mileage and fuel price.",true);return;
+  }
+  const litres=d/m;
+  result("r15","Fuel needed: "+fmt(litres,3)+" L | Total cost: "+fmt(litres*p));
+}
+
+// Search filters tools without moving the page
 function filterTools(){
   const q=document.getElementById("search").value.toLowerCase().trim();
+  let count=0;
   document.querySelectorAll(".tool-card").forEach(card=>{
-    card.style.display=card.dataset.name.includes(q)?"block":"none";
+    const match=(card.dataset.name+" "+card.querySelector("h3").textContent.toLowerCase()).includes(q);
+    card.style.display=match?"":"none";
+    if(match)count++;
   });
-  document.getElementById("tools").scrollIntoView({behavior:"smooth",block:"start"});
+  document.getElementById("noResults").style.display=count===0?"block":"none";
 }
 </script>
 </body>
