@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://smartcalc-world.biplobsaha-9000.workers.dev/sitemap.xml
