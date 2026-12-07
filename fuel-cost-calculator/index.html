@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fuel Cost Calculator - Free Online Calculator | SmartCalc World</title>
+<meta name="description" content="Calculate fuel consumption and travel fuel costs online for free. Estimate fuel needed and total cost using distance, vehicle mileage and fuel price.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://smartcalc-world.biplobsaha-9000.workers.dev/fuel-cost-calculator/">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#243047;line-height:1.6}
+.container{max-width:850px;margin:35px auto;padding:20px}
+.card{background:#fff;padding:28px;border-radius:16px;box-shadow:0 5px 22px rgba(0,0,0,.07)}
+h1{color:#174ea6;text-align:center;margin-top:0}
+.subtitle{text-align:center;color:#667085}
+label{display:block;font-weight:bold;margin:16px 0 7px}
+input{width:100%;padding:13px;border:1px solid #ccd3df;border-radius:8px;font-size:16px}
+button{width:100%;padding:14px;margin-top:20px;background:#1769e0;color:#fff;border:0;border-radius:8px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#0e4fae}
+.result{margin-top:20px;padding:18px;background:#eaf3ff;border-radius:10px;color:#174ea6;overflow-wrap:anywhere}
+.result h2{text-align:center;margin-top:0}
+.result p{font-size:17px;margin:10px 0}
+.info{margin-top:28px}
+a{color:#1769e0}
+footer{text-align:center;color:#667085;margin-top:25px;font-size:14px}
+@media(max-width:600px){.container{margin:12px auto;padding:12px}.card{padding:20px}}
+</style>
+</head>
+
+<body>
+<div class="container">
+<div class="card">
+
+<h1>Fuel Cost Calculator</h1>
+<p class="subtitle">Calculate your vehicle's fuel consumption and total travel cost.</p>
+
+<label for="distance">Travel Distance (Kilometers)</label>
+<input type="number" id="distance" min="0" step="any" placeholder="Example: 300">
+
+<label for="mileage">Vehicle Mileage (Kilometers per Liter)</label>
+<input type="number" id="mileage" min="0" step="any" placeholder="Example: 15">
+
+<label for="price">Fuel Price (per Liter)</label>
+<input type="number" id="price" min="0" step="any" placeholder="Example: 120">
+
+<button onclick="calculateFuel()">Calculate Fuel Cost</button>
+
+<div class="result" id="result" aria-live="polite">
+<h2>Your Result</h2>
+<p>Enter your travel details to calculate fuel consumption and cost.</p>
+</div>
+
+<div class="info">
+<h2>About Fuel Cost Calculator</h2>
+<p>This free online fuel cost calculator helps estimate how much fuel your vehicle needs for a journey and the total fuel expense.</p>
+
+<h2>Calculation Formulas</h2>
+<ul>
+<li>Fuel Required (Liters) = Distance (km) ÷ Mileage (km/L)</li>
+<li>Total Fuel Cost = Fuel Required × Fuel Price per Liter</li>
+<li>Cost per Kilometer = Total Fuel Cost ÷ Distance</li>
+</ul>
+
+<p><strong>Note:</strong> This is an estimate based on the mileage and fuel price you enter. Actual fuel consumption may vary depending on traffic, road conditions, vehicle load and driving style.</p>
+</div>
+
+<p><a href="/">← Back to SmartCalc World Home</a></p>
+</div>
+
+<footer>© 2026 SmartCalc World. All rights reserved.</footer>
+</div>
+
+<script>
+function calculateFuel(){
+ const distance=parseFloat(document.getElementById("distance").value);
+ const mileage=parseFloat(document.getElementById("mileage").value);
+ const price=parseFloat(document.getElementById("price").value);
+ const result=document.getElementById("result");
+
+ if(!Number.isFinite(distance)||distance<=0||
+    !Number.isFinite(mileage)||mileage<=0||
+    !Number.isFinite(price)||price<0){
+  result.innerHTML="<h2>Invalid Input</h2><p>Please enter a positive distance, positive mileage and a non-negative fuel price.</p>";
+  return;
+ }
+
+ const fuel=distance/mileage;
+ const totalCost=fuel*price;
+ const costPerKm=totalCost/distance;
+
+ const money=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+ result.innerHTML=`
+ <h2>Fuel Cost Result</h2>
+ <p><strong>Travel Distance:</strong> ${distance.toLocaleString("en-US")} km</p>
+ <p><strong>Fuel Required:</strong> ${fuel.toLocaleString("en-US",{maximumFractionDigits:3})} Liters</p>
+ <p><strong>Fuel Price:</strong> ${money(price)} per Liter</p>
+ <hr>
+ <p><strong>Total Fuel Cost:</strong> ${money(totalCost)}</p>
+ <p><strong>Cost per Kilometer:</strong> ${money(costPerKm)}</p>
+ <p><small>Currency is shown in the same unit as the fuel price you entered.</small></p>
+ `;
+}
+</script>
+</body>
+</html>
