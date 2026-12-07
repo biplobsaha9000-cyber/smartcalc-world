@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Converter - Celsius, Fahrenheit & Kelvin | SmartCalc World</title>
+  <meta name="description" content="Convert temperature between Celsius, Fahrenheit and Kelvin instantly with this free online Temperature Converter.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://smartcalc-world.biplobsaha-9000.workers.dev/temperature-converter/">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f3f6fb; color: #202938;
+    }
+    .container {
+      max-width: 650px; margin: 35px auto;
+      background: white; padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 5px 22px rgba(0,0,0,.08);
+    }
+    h1 { color: #1769aa; text-align: center; }
+    .intro { text-align: center; color: #596579; line-height: 1.6; }
+    label { display: block; margin: 18px 0 7px; font-weight: bold; }
+    input, select {
+      width: 100%; padding: 13px;
+      border: 1px solid #ccd4df; border-radius: 8px;
+      font-size: 16px; background: white;
+    }
+    button {
+      width: 100%; padding: 14px; margin-top: 22px;
+      border: 0; border-radius: 8px;
+      background: #1769aa; color: white;
+      font-size: 17px; font-weight: bold; cursor: pointer;
+    }
+    button:hover { background: #105487; }
+    .result {
+      display: none; margin-top: 22px; padding: 20px;
+      background: #eef6ff; border-radius: 10px;
+      text-align: center; line-height: 1.8;
+    }
+    .result strong { color: #1769aa; font-size: 25px; }
+    .error { color: #d12c2c; margin-top: 12px; }
+    .info { margin-top: 28px; line-height: 1.7; }
+    .back { display: inline-block; margin-top: 22px; color: #1769aa; }
+    footer { text-align: center; color: #788397; margin-top: 25px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Temperature Converter</h1>
+    <p class="intro">Convert Celsius, Fahrenheit and Kelvin temperatures quickly and accurately.</p>
+
+    <label for="value">Enter Temperature</label>
+    <input type="number" id="value" step="any" placeholder="Example: 25">
+
+    <label for="from">Convert From</label>
+    <select id="from">
+      <option value="C">Celsius (°C)</option>
+      <option value="F">Fahrenheit (°F)</option>
+      <option value="K">Kelvin (K)</option>
+    </select>
+
+    <label for="to">Convert To</label>
+    <select id="to">
+      <option value="F">Fahrenheit (°F)</option>
+      <option value="C">Celsius (°C)</option>
+      <option value="K">Kelvin (K)</option>
+    </select>
+
+    <button onclick="convert()">Convert Temperature</button>
+
+    <div id="error" class="error"></div>
+
+    <section class="result" id="result" aria-live="polite">
+      <div>Converted Temperature</div>
+      <strong id="answer"></strong>
+      <div id="details"></div>
+    </section>
+
+    <section class="info">
+      <h2>Temperature Conversion Formulas</h2>
+      <p><strong>Celsius to Fahrenheit:</strong> (°C × 9/5) + 32</p>
+      <p><strong>Fahrenheit to Celsius:</strong> (°F − 32) × 5/9</p>
+      <p><strong>Celsius to Kelvin:</strong> °C + 273.15</p>
+      <p><strong>Kelvin to Celsius:</strong> K − 273.15</p>
+      <p><strong>Fahrenheit to Kelvin:</strong> (°F − 32) × 5/9 + 273.15</p>
+      <p><strong>Kelvin to Fahrenheit:</strong> (K − 273.15) × 9/5 + 32</p>
+
+      <h2>Common Temperature Reference</h2>
+      <ul>
+        <li>Water freezes at 0°C or 32°F.</li>
+        <li>Water boils at 100°C or 212°F at standard atmospheric pressure.</li>
+        <li>Absolute zero is 0 K or −273.15°C.</li>
+      </ul>
+    </section>
+
+    <a class="back" href="/">← Back to SmartCalc World Home</a>
+    <footer>© 2026 SmartCalc World. All rights reserved.</footer>
+  </main>
+
+  <script>
+    function convert() {
+      const input = document.getElementById("value");
+      const value = Number(input.value);
+      const from = document.getElementById("from").value;
+      const to = document.getElementById("to").value;
+      const error = document.getElementById("error");
+      const result = document.getElementById("result");
+
+      error.textContent = "";
+      result.style.display = "none";
+
+      if (input.value.trim() === "" || !Number.isFinite(value)) {
+        error.textContent = "Please enter a valid temperature.";
+        return;
+      }
+
+      // Convert the input temperature to Celsius first.
+      let celsius;
+
+      if (from === "C") {
+        celsius = value;
+      } else if (from === "F") {
+        celsius = (value - 32) * 5 / 9;
+      } else {
+        celsius = value - 273.15;
+      }
+
+      // Kelvin cannot be below absolute zero.
+      if (celsius < -273.15) {
+        error.textContent = "Temperature cannot be below absolute zero (0 K).";
+        return;
+      }
+
+      let converted;
+
+      if (to === "C") {
+        converted = celsius;
+      } else if (to === "F") {
+        converted = celsius * 9 / 5 + 32;
+      } else {
+        converted = celsius + 273.15;
+      }
+
+      const symbols = { C: "°C", F: "°F", K: "K" };
+      const formatted = Number(converted.toFixed(6)).toLocaleString("en-US");
+
+      document.getElementById("answer").textContent =
+        formatted + " " + symbols[to];
+
+      document.getElementById("details").textContent =
+        value + " " + symbols[from] + " = " + formatted + " " + symbols[to];
+
+      result.style.display = "block";
+    }
+  </script>
+</body>
+</html>
