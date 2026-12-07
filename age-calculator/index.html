@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator - Calculate Your Exact Age Online | SmartCalc World</title>
+  <meta name="description" content="Calculate your exact age in years, months and days using our free online age calculator. Find total days lived and days until your next birthday.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://smartcalc-world.biplobsaha-9000.workers.dev/age-calculator/">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:#f5f7ff;color:#20243a;line-height:1.6}
+    header{background:linear-gradient(120deg,#5145cd,#7565ef);color:white;padding:25px 16px;text-align:center}
+    header h1{margin:0;font-size:28px}
+    header p{margin:8px 0 0}
+    main{max-width:850px;margin:25px auto;padding:0 15px}
+    .card{background:white;padding:22px;border-radius:14px;margin-bottom:18px;box-shadow:0 4px 18px #20243a12}
+    h2{color:#5145cd;margin-top:0;font-size:21px}
+    label{display:block;font-weight:600;margin:12px 0 5px}
+    input{width:100%;padding:12px;border:1px solid #d8dbea;border-radius:8px;font-size:16px}
+    button{background:#5145cd;color:white;border:0;padding:12px 20px;border-radius:8px;font-size:16px;cursor:pointer;margin-top:14px}
+    button:hover{background:#4034b2}
+    .result{margin-top:15px;padding:16px;background:#f0efff;border-radius:8px;min-height:45px}
+    .age-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+    .age-box{background:white;border-radius:9px;padding:12px;text-align:center}
+    .age-box strong{display:block;font-size:27px;color:#5145cd}
+    .age-box span{font-size:14px;color:#555}
+    .home{display:inline-block;color:#5145cd;text-decoration:none;font-weight:bold;margin-bottom:15px}
+    footer{text-align:center;padding:25px;color:#666}
+    @media(max-width:600px){header h1{font-size:23px}.card{padding:17px}.age-grid{gap:6px}.age-box{padding:9px 4px}.age-box strong{font-size:23px}}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Age Calculator</h1>
+  <p>Calculate Your Exact Age Online</p>
+</header>
+
+<main>
+  <a class="home" href="/">← Back to SmartCalc World Home</a>
+
+  <section class="card">
+    <h2>Calculate Your Age</h2>
+    <label for="birthDate">Enter Your Date of Birth</label>
+    <input type="date" id="birthDate">
+    <label for="asOfDate">Calculate Age As Of</label>
+    <input type="date" id="asOfDate">
+    <button onclick="calculateAge()">Calculate Age</button>
+    <button onclick="resetAge()" style="background:#777">Reset</button>
+    <div class="result" id="result" aria-live="polite">
+      Enter your date of birth to calculate your age.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>How Does an Age Calculator Work?</h2>
+    <p>An age calculator finds the time between your date of birth and a selected date. It displays your age in completed years, months and days.</p>
+    <p>You can also calculate how many total days you have lived and how many days remain until your next birthday.</p>
+  </section>
+
+  <section class="card">
+    <h2>Why Use an Age Calculator?</h2>
+    <ul>
+      <li>Find your exact age in years, months and days.</li>
+      <li>Calculate age for official forms and applications.</li>
+      <li>Find total days lived.</li>
+      <li>Check the date of your next birthday.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>© 2026 SmartCalc World. All rights reserved.</footer>
+
+<script>
+function toUTC(dateString){
+  const parts=dateString.split('-').map(Number);
+  return new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
+}
+function calculateAge(){
+  const birthText=document.getElementById('birthDate').value;
+  const asOfText=document.getElementById('asOfDate').value;
+  const result=document.getElementById('result');
+
+  if(!birthText||!asOfText){
+    result.textContent='Please enter both dates.';
+    return;
+  }
+
+  const birth=toUTC(birthText);
+  const asOf=toUTC(asOfText);
+
+  if(birth.getTime()>asOf.getTime()){
+    result.textContent='Date of birth cannot be after the calculation date.';
+    return;
+  }
+
+  let years=asOf.getUTCFullYear()-birth.getUTCFullYear();
+  let months=asOf.getUTCMonth()-birth.getUTCMonth();
+  let days=asOf.getUTCDate()-birth.getUTCDate();
+
+  if(days<0){
+    months--;
+    const daysInPreviousMonth=new Date(Date.UTC(
+      asOf.getUTCFullYear(),asOf.getUTCMonth(),0
+    )).getUTCDate();
+    days+=daysInPreviousMonth;
+  }
+
+  if(months<0){
+    years--;
+    months+=12;
+  }
+
+  const totalDays=Math.round((asOf-birth)/86400000);
+
+  const nextBirthdayYear=(
+    asOf.getUTCMonth()>birth.getUTCMonth() ||
+    (asOf.getUTCMonth()===birth.getUTCMonth() &&
+     asOf.getUTCDate()>=birth.getUTCDate())
+  )?asOf.getUTCFullYear()+1:asOf.getUTCFullYear();
+
+  let nextBirthday=new Date(Date.UTC(
+    nextBirthdayYear,birth.getUTCMonth(),birth.getUTCDate()
+  ));
+
+  // Adjust February 29 birthdays in non-leap years to February 28.
+  if(nextBirthday.getUTCMonth()!==birth.getUTCMonth()){
+    nextBirthday=new Date(Date.UTC(nextBirthdayYear,2,0));
+  }
+
+  const daysUntil=Math.round((nextBirthday-asOf)/86400000);
+
+  result.innerHTML=
+    '<h3>Your Exact Age</h3>'+
+    '<div class="age-grid">'+
+      '<div class="age-box"><strong>'+years+'</strong><span>Years</span></div>'+
+      '<div class="age-box"><strong>'+months+'</strong><span>Months</span></div>'+
+      '<div class="age-box"><strong>'+days+'</strong><span>Days</span></div>'+
+    '</div>'+
+    '<p><strong>Total days lived:</strong> '+totalDays.toLocaleString()+'</p>'+
+    '<p><strong>Next birthday:</strong> '+nextBirthday.toISOString().slice(0,10)+'</p>'+
+    '<p><strong>Days until next birthday:</strong> '+daysUntil+'</p>';
+}
+function resetAge(){
+  document.getElementById('birthDate').value='';
+  document.getElementById('asOfDate').value=new Date().toISOString().slice(0,10);
+  document.getElementById('result').textContent='Enter your date of birth to calculate your age.';
+}
+document.getElementById('asOfDate').value=new Date().toISOString().slice(0,10);
+document.getElementById('birthDate').max=new Date().toISOString().slice(0,10);
+</script>
+</body>
+</html>
