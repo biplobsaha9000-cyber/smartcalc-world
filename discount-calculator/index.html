@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discount Calculator - Calculate Sale Price Online | SmartCalc World</title>
+  <meta name="description" content="Calculate discounts and sale prices easily with our free online discount calculator. Find the discount amount and final price after percentage savings.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://smartcalc-world.biplobsaha-9000.workers.dev/discount-calculator/">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:#f5f7ff;color:#20243a;line-height:1.6}
+    header{background:linear-gradient(120deg,#5145cd,#7565ef);color:white;padding:25px 16px;text-align:center}
+    header h1{margin:0;font-size:28px}
+    header p{margin:8px 0 0}
+    main{max-width:850px;margin:25px auto;padding:0 15px}
+    .card{background:white;padding:22px;border-radius:14px;margin-bottom:18px;box-shadow:0 4px 18px #20243a12}
+    h2{color:#5145cd;margin-top:0;font-size:21px}
+    label{display:block;font-weight:600;margin:12px 0 5px}
+    input{width:100%;padding:12px;border:1px solid #d8dbea;border-radius:8px;font-size:16px}
+    button{background:#5145cd;color:white;border:0;padding:12px 20px;border-radius:8px;font-size:16px;cursor:pointer;margin-top:14px}
+    button:hover{background:#4034b2}
+    .result{margin-top:15px;padding:16px;background:#f0efff;border-radius:8px;min-height:45px}
+    .result p{margin:7px 0}
+    .final-price{font-size:28px;font-weight:bold;color:#5145cd}
+    .home{display:inline-block;color:#5145cd;text-decoration:none;font-weight:bold;margin-bottom:15px}
+    footer{text-align:center;padding:25px;color:#666}
+    @media(max-width:600px){header h1{font-size:23px}.card{padding:17px}}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Discount Calculator</h1>
+  <p>Calculate Your Savings and Final Sale Price</p>
+</header>
+
+<main>
+  <a class="home" href="/">← Back to SmartCalc World Home</a>
+
+  <section class="card">
+    <h2>Calculate Your Discount</h2>
+
+    <label for="price">Original Price</label>
+    <input type="number" id="price" placeholder="Example: 1000" min="0" step="any">
+
+    <label for="discount">Discount Percentage (%)</label>
+    <input type="number" id="discount" placeholder="Example: 20" min="0" max="100" step="any">
+
+    <button onclick="calculateDiscount()">Calculate Discount</button>
+    <button onclick="resetCalculator()" style="background:#777">Reset</button>
+
+    <div class="result" id="result" aria-live="polite">
+      Enter the original price and discount percentage.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Discount Calculation Formula</h2>
+    <p><strong>Discount Amount:</strong> Original Price × Discount Percentage ÷ 100</p>
+    <p><strong>Final Price:</strong> Original Price − Discount Amount</p>
+    <p><strong>Example:</strong> If an item costs 1,000 and has a 20% discount:</p>
+    <ul>
+      <li>Discount Amount = 200</li>
+      <li>Final Price = 800</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>When Can You Use a Discount Calculator?</h2>
+    <ul>
+      <li>Calculate shopping discounts and sale prices.</li>
+      <li>Compare promotional offers.</li>
+      <li>Find savings before purchasing a product.</li>
+      <li>Calculate percentage-based price reductions.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>© 2026 SmartCalc World. All rights reserved.</footer>
+
+<script>
+function calculateDiscount(){
+  const priceText=document.getElementById('price').value.trim();
+  const discountText=document.getElementById('discount').value.trim();
+  const result=document.getElementById('result');
+
+  if(priceText===''||discountText===''){
+    result.textContent='Please enter both original price and discount percentage.';
+    return;
+  }
+
+  const price=Number(priceText);
+  const discount=Number(discountText);
+
+  if(!Number.isFinite(price)||price<0){
+    result.textContent='Please enter a valid price of zero or more.';
+    return;
+  }
+
+  if(!Number.isFinite(discount)||discount<0||discount>100){
+    result.textContent='Discount must be between 0 and 100%.';
+    return;
+  }
+
+  const savings=price*discount/100;
+  const finalPrice=price-savings;
+
+  result.innerHTML=
+    '<p><strong>Original Price:</strong> '+price.toLocaleString(undefined,{maximumFractionDigits:2})+'</p>'+
+    '<p><strong>Discount:</strong> '+discount.toLocaleString(undefined,{maximumFractionDigits:2})+'%</p>'+
+    '<p><strong>You Save:</strong> '+savings.toLocaleString(undefined,{maximumFractionDigits:2})+'</p>'+
+    '<p><strong>Final Price:</strong></p>'+
+    '<div class="final-price">'+finalPrice.toLocaleString(undefined,{maximumFractionDigits:2})+'</div>';
+}
+
+function resetCalculator(){
+  document.getElementById('price').value='';
+  document.getElementById('discount').value='';
+  document.getElementById('result').textContent='Enter the original price and discount percentage.';
+}
+</script>
+</body>
+</html>
