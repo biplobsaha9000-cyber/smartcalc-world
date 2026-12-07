@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan EMI Calculator - Free Online EMI Calculator | SmartCalc World</title>
+  <meta name="description" content="Calculate your monthly loan EMI, total interest and total repayment amount with this free online Loan EMI Calculator.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://smartcalc-world.biplobsaha-9000.workers.dev/loan-emi-calculator/">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f3f6fb; color: #202938;
+    }
+    .container {
+      max-width: 650px; margin: 35px auto;
+      background: white; padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 5px 22px rgba(0,0,0,.08);
+    }
+    h1 { color: #1769aa; text-align: center; }
+    .intro { text-align: center; color: #596579; line-height: 1.6; }
+    label { display: block; margin: 18px 0 7px; font-weight: bold; }
+    input {
+      width: 100%; padding: 13px;
+      border: 1px solid #ccd4df; border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%; padding: 14px; margin-top: 22px;
+      border: 0; border-radius: 8px;
+      background: #1769aa; color: white;
+      font-size: 17px; font-weight: bold; cursor: pointer;
+    }
+    button:hover { background: #105487; }
+    .result {
+      display: none; margin-top: 22px; padding: 18px;
+      background: #eef6ff; border-radius: 10px;
+      line-height: 2;
+    }
+    .result strong { color: #1769aa; }
+    .main-result {
+      text-align: center; font-size: 19px;
+      padding-bottom: 12px;
+    }
+    .main-result strong { font-size: 27px; }
+    .error { color: #d12c2c; margin-top: 12px; }
+    .info { margin-top: 28px; line-height: 1.7; }
+    .back { display: inline-block; margin-top: 22px; color: #1769aa; }
+    footer { text-align: center; color: #788397; margin-top: 25px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Loan EMI Calculator</h1>
+    <p class="intro">Calculate your monthly loan installment, total interest and total repayment amount easily.</p>
+
+    <label for="amount">Loan Amount</label>
+    <input type="number" id="amount" min="0" step="any" placeholder="Example: 500000">
+
+    <label for="rate">Annual Interest Rate (%)</label>
+    <input type="number" id="rate" min="0" step="any" placeholder="Example: 10">
+
+    <label for="years">Loan Duration (Years)</label>
+    <input type="number" id="years" min="0" step="any" placeholder="Example: 5">
+
+    <button onclick="calculateEMI()">Calculate EMI</button>
+
+    <div id="error" class="error"></div>
+
+    <section class="result" id="result" aria-live="polite">
+      <div class="main-result">
+        Monthly EMI<br>
+        <strong id="emi"></strong>
+      </div>
+      <hr>
+      <div>Loan Amount: <strong id="principal"></strong></div>
+      <div>Total Interest: <strong id="interest"></strong></div>
+      <div>Total Payment: <strong id="total"></strong></div>
+      <div>Number of Monthly Installments: <strong id="months"></strong></div>
+    </section>
+
+    <section class="info">
+      <h2>What is Loan EMI?</h2>
+      <p>EMI means Equated Monthly Installment. It is the fixed monthly amount a borrower pays to repay a loan over an agreed period.</p>
+
+      <h2>EMI Formula</h2>
+      <p>EMI = P × r × (1 + r)ⁿ ÷ [(1 + r)ⁿ − 1]</p>
+      <p>Where:</p>
+      <ul>
+        <li>P = Principal loan amount</li>
+        <li>r = Monthly interest rate</li>
+        <li>n = Total number of monthly installments</li>
+      </ul>
+      <p>This calculator uses the standard monthly reducing-balance EMI method. Actual bank charges, fees and loan terms may differ.</p>
+    </section>
+
+    <a class="back" href="/">← Back to SmartCalc World Home</a>
+    <footer>© 2026 SmartCalc World. All rights reserved.</footer>
+  </main>
+
+  <script>
+    function calculateEMI() {
+      const amountInput = document.getElementById("amount");
+      const rateInput = document.getElementById("rate");
+      const yearsInput = document.getElementById("years");
+
+      const P = Number(amountInput.value);
+      const annualRate = Number(rateInput.value);
+      const years = Number(yearsInput.value);
+
+      const error = document.getElementById("error");
+      const result = document.getElementById("result");
+
+      error.textContent = "";
+      result.style.display = "none";
+
+      if (
+        amountInput.value.trim() === "" ||
+        rateInput.value.trim() === "" ||
+        yearsInput.value.trim() === "" ||
+        !Number.isFinite(P) ||
+        !Number.isFinite(annualRate) ||
+        !Number.isFinite(years) ||
+        P <= 0 || annualRate < 0 || years <= 0 ||
+        years * 12 > 1200
+      ) {
+        error.textContent = "Please enter valid values. Loan amount and duration must be greater than zero. Maximum duration is 100 years.";
+        return;
+      }
+
+      const n = years * 12;
+      const r = annualRate / 12 / 100;
+
+      let emi;
+
+      if (r === 0) {
+        emi = P / n;
+      } else {
+        const factor = Math.pow(1 + r, n);
+        emi = P * r * factor / (factor - 1);
+      }
+
+      const totalPayment = emi * n;
+      const totalInterest = totalPayment - P;
+
+      const format = value => value.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+      document.getElementById("emi").textContent = format(emi);
+      document.getElementById("principal").textContent = format(P);
+      document.getElementById("interest").textContent = format(totalInterest);
+      document.getElementById("total").textContent = format(totalPayment);
+      document.getElementById("months").textContent = n.toLocaleString("en-US");
+
+      result.style.display = "block";
+    }
+  </script>
+</body>
+</html>
