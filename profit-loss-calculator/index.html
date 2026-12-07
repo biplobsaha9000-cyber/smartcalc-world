@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profit and Loss Calculator Online | SmartCalc World</title>
+  <meta name="description" content="Calculate business profit, loss, profit percentage and loss percentage easily with this free online Profit and Loss Calculator.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://smartcalc-world.biplobsaha-9000.workers.dev/profit-loss-calculator/">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f3f6fb; color: #202938;
+    }
+    .container {
+      max-width: 650px; margin: 35px auto;
+      background: white; padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 5px 22px rgba(0,0,0,.08);
+    }
+    h1 { color: #1769aa; text-align: center; }
+    .intro { text-align: center; color: #596579; line-height: 1.6; }
+    label { display: block; margin: 18px 0 7px; font-weight: bold; }
+    input {
+      width: 100%; padding: 13px;
+      border: 1px solid #ccd4df; border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%; padding: 14px; margin-top: 22px;
+      border: 0; border-radius: 8px;
+      background: #1769aa; color: white;
+      font-size: 17px; font-weight: bold; cursor: pointer;
+    }
+    button:hover { background: #105487; }
+    .result {
+      display: none; margin-top: 22px; padding: 18px;
+      background: #eef6ff; border-radius: 10px;
+      line-height: 1.9;
+    }
+    .result strong { color: #1769aa; }
+    .profit { color: #168344; font-weight: bold; }
+    .loss { color: #d12c2c; font-weight: bold; }
+    .error { color: #d12c2c; margin-top: 12px; }
+    .info { margin-top: 28px; line-height: 1.7; }
+    .back { display: inline-block; margin-top: 22px; color: #1769aa; }
+    footer { text-align: center; color: #788397; margin-top: 25px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Profit & Loss Calculator</h1>
+    <p class="intro">Calculate your business profit or loss and percentage quickly with this free online calculator.</p>
+
+    <label for="cost">Cost Price (CP)</label>
+    <input type="number" id="cost" min="0" step="any" placeholder="Enter cost price">
+
+    <label for="selling">Selling Price (SP)</label>
+    <input type="number" id="selling" min="0" step="any" placeholder="Enter selling price">
+
+    <button onclick="calculate()">Calculate Profit / Loss</button>
+
+    <div id="error" class="error"></div>
+
+    <section class="result" id="result" aria-live="polite">
+      <div id="status"></div>
+      <div>Cost Price: <strong id="cp"></strong></div>
+      <div>Selling Price: <strong id="sp"></strong></div>
+      <div id="amount"></div>
+      <div id="percentage"></div>
+    </section>
+
+    <section class="info">
+      <h2>How to Calculate Profit and Loss</h2>
+      <p><strong>Profit:</strong> When Selling Price is greater than Cost Price.</p>
+      <p><strong>Loss:</strong> When Cost Price is greater than Selling Price.</p>
+      <p><strong>Profit = Selling Price − Cost Price</strong></p>
+      <p><strong>Loss = Cost Price − Selling Price</strong></p>
+      <p><strong>Profit or Loss Percentage = (Profit or Loss ÷ Cost Price) × 100</strong></p>
+      <p>This calculator is useful for shopkeepers, traders, business owners and students.</p>
+    </section>
+
+    <a class="back" href="/">← Back to SmartCalc World Home</a>
+    <footer>© 2026 SmartCalc World. All rights reserved.</footer>
+  </main>
+
+  <script>
+    function calculate() {
+      const cost = Number(document.getElementById("cost").value);
+      const selling = Number(document.getElementById("selling").value);
+      const error = document.getElementById("error");
+      const result = document.getElementById("result");
+
+      error.textContent = "";
+      result.style.display = "none";
+
+      if (document.getElementById("cost").value === "" ||
+          document.getElementById("selling").value === "" ||
+          !Number.isFinite(cost) || !Number.isFinite(selling) ||
+          cost <= 0 || selling < 0) {
+        error.textContent = "Please enter a valid Cost Price and Selling Price. Cost Price must be greater than zero.";
+        return;
+      }
+
+      document.getElementById("cp").textContent = cost.toFixed(2);
+      document.getElementById("sp").textContent = selling.toFixed(2);
+
+      const difference = selling - cost;
+      const amount = document.getElementById("amount");
+      const percentage = document.getElementById("percentage");
+      const status = document.getElementById("status");
+
+      if (difference > 0) {
+        status.innerHTML = '<span class="profit">You made a PROFIT!</span>';
+        amount.innerHTML = 'Profit Amount: <strong>' + difference.toFixed(2) + '</strong>';
+        percentage.innerHTML = 'Profit Percentage: <strong>' + (difference / cost * 100).toFixed(2) + '%</strong>';
+      } else if (difference < 0) {
+        status.innerHTML = '<span class="loss">You made a LOSS!</span>';
+        amount.innerHTML = 'Loss Amount: <strong>' + Math.abs(difference).toFixed(2) + '</strong>';
+        percentage.innerHTML = 'Loss Percentage: <strong>' + (Math.abs(difference) / cost * 100).toFixed(2) + '%</strong>';
+      } else {
+        status.innerHTML = '<strong>No Profit, No Loss!</strong>';
+        amount.innerHTML = 'Profit / Loss Amount: <strong>0.00</strong>';
+        percentage.innerHTML = 'Profit / Loss Percentage: <strong>0.00%</strong>';
+      }
+
+      result.style.display = "block";
+    }
+  </script>
+</body>
+</html>
