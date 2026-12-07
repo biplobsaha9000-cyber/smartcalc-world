@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percentage Calculator - Free Online Percentage Calculator | SmartCalc World</title>
+  <meta name="description" content="Calculate percentages easily with our free online percentage calculator. Find percentage of a number, percentage increase, decrease and percentage difference.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://smartcalc-world.biplobsaha-9000.workers.dev/percentage-calculator/">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:#f5f7ff;color:#20243a;line-height:1.6}
+    header{background:linear-gradient(120deg,#5145cd,#7565ef);color:white;padding:24px 16px;text-align:center}
+    header h1{margin:0;font-size:28px}
+    header p{margin:8px 0 0}
+    main{max-width:850px;margin:25px auto;padding:0 15px}
+    .card{background:white;padding:22px;border-radius:14px;margin-bottom:18px;box-shadow:0 4px 18px #20243a12}
+    h2{color:#5145cd;margin-top:0;font-size:21px}
+    label{display:block;font-weight:600;margin:12px 0 5px}
+    input{width:100%;padding:12px;border:1px solid #d8dbea;border-radius:8px;font-size:16px}
+    button{background:#5145cd;color:white;border:0;padding:12px 20px;border-radius:8px;font-size:16px;cursor:pointer;margin-top:14px}
+    button:hover{background:#4034b2}
+    .result{margin-top:14px;padding:12px;background:#f0efff;border-radius:8px;font-weight:bold;color:#4034b2;min-height:25px}
+    .home{display:inline-block;color:#5145cd;text-decoration:none;font-weight:bold;margin-bottom:15px}
+    footer{text-align:center;padding:25px;color:#666}
+    @media(max-width:600px){header h1{font-size:23px}.card{padding:17px}}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Percentage Calculator</h1>
+  <p>Free Online Percentage Calculator</p>
+</header>
+<main>
+  <a class="home" href="/">← Back to SmartCalc World Home</a>
+
+  <section class="card">
+    <h2>1. Find a Percentage of a Number</h2>
+    <label for="percent">Percentage (%)</label>
+    <input type="number" id="percent" placeholder="Example: 20">
+    <label for="number">Number</label>
+    <input type="number" id="number" placeholder="Example: 500">
+    <button onclick="findPercentage()">Calculate</button>
+    <div class="result" id="result1" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. What Percentage Is One Number of Another?</h2>
+    <label for="part">Part Number</label>
+    <input type="number" id="part" placeholder="Example: 50">
+    <label for="whole">Total Number</label>
+    <input type="number" id="whole" placeholder="Example: 200">
+    <button onclick="findWhatPercent()">Calculate</button>
+    <div class="result" id="result2" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. Percentage Increase or Decrease</h2>
+    <label for="oldValue">Original Value</label>
+    <input type="number" id="oldValue" placeholder="Example: 100">
+    <label for="newValue">New Value</label>
+    <input type="number" id="newValue" placeholder="Example: 120">
+    <button onclick="findChange()">Calculate</button>
+    <div class="result" id="result3" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>What Is Percentage?</h2>
+    <p>Percentage means a number or ratio expressed as a fraction of 100. The symbol used for percentage is %.</p>
+    <p><strong>Formula:</strong> Percentage = (Part ÷ Total) × 100</p>
+    <p>For example, 20% of 500 is 100. This calculator helps with shopping discounts, exam marks, business calculations and everyday mathematics.</p>
+  </section>
+</main>
+<footer>© 2026 SmartCalc World. All rights reserved.</footer>
+
+<script>
+function valueOf(id){
+  return document.getElementById(id).value.trim();
+}
+function findPercentage(){
+  const p=valueOf('percent'),n=valueOf('number');
+  const r=document.getElementById('result1');
+  if(p===''||n===''){r.textContent='Please enter both values.';return;}
+  r.textContent=(Number(p)*Number(n)/100).toLocaleString(undefined,{maximumFractionDigits:6});
+}
+function findWhatPercent(){
+  const p=valueOf('part'),w=valueOf('whole');
+  const r=document.getElementById('result2');
+  if(p===''||w===''){r.textContent='Please enter both values.';return;}
+  if(Number(w)===0){r.textContent='Total number cannot be zero.';return;}
+  r.textContent=((Number(p)/Number(w))*100).toFixed(4).replace(/\.?0+$/,'')+'%';
+}
+function findChange(){
+  const o=valueOf('oldValue'),n=valueOf('newValue');
+  const r=document.getElementById('result3');
+  if(o===''||n===''){r.textContent='Please enter both values.';return;}
+  if(Number(o)===0){r.textContent='Original value cannot be zero.';return;}
+  const change=((Number(n)-Number(o))/Math.abs(Number(o)))*100;
+  r.textContent=Math.abs(change).toFixed(2)+'% '+(change>0?'increase':change<0?'decrease':'no change');
+}
+</script>
+</body>
+</html>
