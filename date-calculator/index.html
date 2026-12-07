@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date Calculator - Days Between Dates Online | SmartCalc World</title>
+  <meta name="description" content="Calculate days between two dates or add and subtract days from any date with this free online Date Calculator.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://smartcalc-world.biplobsaha-9000.workers.dev/date-calculator/">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f3f6fb; color: #202938;
+    }
+    .container {
+      max-width: 650px; margin: 35px auto;
+      background: white; padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 5px 22px rgba(0,0,0,.08);
+    }
+    h1 { color: #1769aa; text-align: center; }
+    h2 { color: #1769aa; font-size: 20px; }
+    .intro { text-align: center; color: #596579; line-height: 1.6; }
+    .section {
+      margin-top: 25px; padding: 20px;
+      background: #f8faff; border-radius: 10px;
+    }
+    label { display: block; margin: 16px 0 7px; font-weight: bold; }
+    input, select {
+      width: 100%; padding: 13px;
+      border: 1px solid #ccd4df; border-radius: 8px;
+      font-size: 16px; background: white;
+    }
+    button {
+      width: 100%; padding: 14px; margin-top: 20px;
+      border: 0; border-radius: 8px;
+      background: #1769aa; color: white;
+      font-size: 16px; font-weight: bold; cursor: pointer;
+    }
+    button:hover { background: #105487; }
+    .result {
+      display: none; margin-top: 18px; padding: 18px;
+      background: #eaf4ff; border-radius: 10px;
+      line-height: 1.9;
+    }
+    .result strong { color: #1769aa; }
+    .error { color: #d12c2c; margin-top: 12px; }
+    .info { margin-top: 28px; line-height: 1.7; }
+    .back { display: inline-block; margin-top: 22px; color: #1769aa; }
+    footer { text-align: center; color: #788397; margin-top: 25px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Date Calculator</h1>
+    <p class="intro">Calculate the number of days between two dates or find a future or past date by adding or subtracting days.</p>
+
+    <section class="section">
+      <h2>1. Days Between Two Dates</h2>
+
+      <label for="startDate">Start Date</label>
+      <input type="date" id="startDate">
+
+      <label for="endDate">End Date</label>
+      <input type="date" id="endDate">
+
+      <button onclick="calculateDifference()">Calculate Date Difference</button>
+
+      <div class="result" id="differenceResult" aria-live="polite"></div>
+      <div class="error" id="differenceError"></div>
+    </section>
+
+    <section class="section">
+      <h2>2. Add or Subtract Days</h2>
+
+      <label for="baseDate">Starting Date</label>
+      <input type="date" id="baseDate">
+
+      <label for="days">Number of Days</label>
+      <input type="number" id="days" step="1" placeholder="Example: 30">
+
+      <label for="operation">Operation</label>
+      <select id="operation">
+        <option value="add">Add Days</option>
+        <option value="subtract">Subtract Days</option>
+      </select>
+
+      <button onclick="calculateNewDate()">Calculate New Date</button>
+
+      <div class="result" id="newDateResult" aria-live="polite"></div>
+      <div class="error" id="newDateError"></div>
+    </section>
+
+    <section class="info">
+      <h2>About Date Calculation</h2>
+      <p>This free Date Calculator helps you find the time between two calendar dates and calculate a new date by adding or subtracting days.</p>
+      <p><strong>Days between dates:</strong> The calculator finds the difference between the two dates, excluding the start date.</p>
+      <p><strong>Add days:</strong> Moves forward from the starting date.</p>
+      <p><strong>Subtract days:</strong> Moves backward from the starting date.</p>
+      <p>Results use calendar days and account for leap years.</p>
+    </section>
+
+    <a class="back" href="/">← Back to SmartCalc World Home</a>
+    <footer>© 2026 SmartCalc World. All rights reserved.</footer>
+  </main>
+
+  <script>
+    function parseDate(value) {
+      if (!value) return null;
+      const parts = value.split("-").map(Number);
+      if (parts.length !== 3) return null;
+      const [year, month, day] = parts;
+      const date = new Date(Date.UTC(year, month - 1, day));
+
+      if (
+        date.getUTCFullYear() !== year ||
+        date.getUTCMonth() !== month - 1 ||
+        date.getUTCDate() !== day
+      ) return null;
+
+      return date;
+    }
+
+    function formatDate(date) {
+      return date.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC"
+      });
+    }
+
+    function calculateDifference() {
+      const startValue = document.getElementById("startDate").value;
+      const endValue = document.getElementById("endDate").value;
+      const result = document.getElementById("differenceResult");
+      const error = document.getElementById("differenceError");
+
+      result.style.display = "none";
+      error.textContent = "";
+
+      const start = parseDate(startValue);
+      const end = parseDate(endValue);
+
+      if (!start || !end) {
+        error.textContent = "Please select both valid dates.";
+        return;
+      }
+
+      const difference = Math.abs(end.getTime() - start.getTime());
+      const days = difference / 86400000;
+      const weeks = days / 7;
+      const monthsApprox = days / 30.4375;
+      const yearsApprox = days / 365.2425;
+
+      result.innerHTML =
+        "<strong>Days Between Dates:</strong> " + days.toLocaleString("en-US") + "<br>" +
+        "<strong>Weeks:</strong> " + weeks.toFixed(2) + "<br>" +
+        "<strong>Approximate Months:</strong> " + monthsApprox.toFixed(2) + "<br>" +
+        "<strong>Approximate Years:</strong> " + yearsApprox.toFixed(2);
+
+      result.style.display = "block";
+    }
+
+    function calculateNewDate() {
+      const baseValue = document.getElementById("baseDate").value;
+      const daysValue = document.getElementById("days").value;
+      const operation = document.getElementById("operation").value;
+      const result = document.getElementById("newDateResult");
+      const error = document.getElementById("newDateError");
+
+      result.style.display = "none";
+      error.textContent = "";
+
+      const base = parseDate(baseValue);
+      const days = Number(daysValue);
+
+      if (
+        !base ||
+        daysValue.trim() === "" ||
+        !Number.isSafeInteger(days) ||
+        days < 0 ||
+        days > 1000000
+      ) {
+        error.textContent = "Please select a valid date and enter a whole number of days between 0 and 1,000,000.";
+        return;
+      }
+
+      const change = operation === "add" ? days : -days;
+      const newDate = new Date(base.getTime() + change * 86400000);
+
+      if (!Number.isFinite(newDate.getTime())) {
+        error.textContent = "Unable to calculate this date. Please try a smaller number.";
+        return;
+      }
+
+      result.innerHTML =
+        "<strong>Starting Date:</strong> " + formatDate(base) + "<br>" +
+        "<strong>Operation:</strong> " + (operation === "add" ? "Add" : "Subtract") + " " + days + " days<br>" +
+        "<strong>Result Date:</strong> " + formatDate(newDate);
+
+      result.style.display = "block";
+    }
+  </script>
+</body>
+</html>
