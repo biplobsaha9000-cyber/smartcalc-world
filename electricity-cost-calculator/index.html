@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electricity Cost Calculator - Free Online Calculator | SmartCalc World</title>
+<meta name="description" content="Calculate daily, monthly and yearly electricity costs online for free. Estimate electricity consumption and bills using power, usage hours and unit rate.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://smartcalc-world.biplobsaha-9000.workers.dev/electricity-cost-calculator/">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#243047;line-height:1.6}
+.container{max-width:850px;margin:35px auto;padding:20px}
+.card{background:#fff;padding:28px;border-radius:16px;box-shadow:0 5px 22px rgba(0,0,0,.07)}
+h1{color:#174ea6;text-align:center;margin-top:0}
+.subtitle{text-align:center;color:#667085}
+label{display:block;font-weight:bold;margin:16px 0 7px}
+input{width:100%;padding:13px;border:1px solid #ccd3df;border-radius:8px;font-size:16px}
+button{width:100%;padding:14px;margin-top:20px;background:#1769e0;color:#fff;border:0;border-radius:8px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#0e4fae}
+.result{margin-top:20px;padding:18px;background:#eaf3ff;border-radius:10px;color:#174ea6;overflow-wrap:anywhere}
+.result h2{text-align:center;margin-top:0}
+.result p{font-size:17px;margin:10px 0}
+.info{margin-top:28px}
+a{color:#1769e0}
+footer{text-align:center;color:#667085;margin-top:25px;font-size:14px}
+@media(max-width:600px){.container{margin:12px auto;padding:12px}.card{padding:20px}}
+</style>
+</head>
+
+<body>
+<div class="container">
+<div class="card">
+
+<h1>Electricity Cost Calculator</h1>
+<p class="subtitle">Estimate your daily, monthly and yearly electricity consumption and cost.</p>
+
+<label for="power">Electrical Power (Watt)</label>
+<input type="number" id="power" min="0" step="any" placeholder="Example: 100">
+
+<label for="hours">Daily Usage (Hours)</label>
+<input type="number" id="hours" min="0" max="24" step="any" placeholder="Example: 8">
+
+<label for="rate">Electricity Rate (Price per kWh)</label>
+<input type="number" id="rate" min="0" step="any" placeholder="Example: 10">
+
+<button onclick="calculateCost()">Calculate Electricity Cost</button>
+
+<div class="result" id="result" aria-live="polite">
+<h2>Your Result</h2>
+<p>Enter your details and calculate your electricity cost.</p>
+</div>
+
+<div class="info">
+<h2>About Electricity Cost Calculator</h2>
+<p>This free online calculator estimates electricity consumption and cost based on electrical power, daily usage hours and electricity unit rate.</p>
+
+<h2>Calculation Formula</h2>
+<ul>
+<li>Daily Energy (kWh) = (Power in Watts × Daily Hours) ÷ 1000</li>
+<li>Daily Cost = Daily Energy × Electricity Rate</li>
+<li>Monthly Cost = Daily Cost × 30</li>
+<li>Yearly Cost = Daily Cost × 365</li>
+</ul>
+
+<p><strong>Note:</strong> This is an estimated calculation. Actual electricity bills may include demand charges, fixed charges, taxes and other fees.</p>
+</div>
+
+<p><a href="/">← Back to SmartCalc World Home</a></p>
+</div>
+
+<footer>© 2026 SmartCalc World. All rights reserved.</footer>
+</div>
+
+<script>
+function calculateCost(){
+ const power=parseFloat(document.getElementById("power").value);
+ const hours=parseFloat(document.getElementById("hours").value);
+ const rate=parseFloat(document.getElementById("rate").value);
+ const result=document.getElementById("result");
+
+ if(!Number.isFinite(power)||power<=0||
+    !Number.isFinite(hours)||hours<0||hours>24||
+    !Number.isFinite(rate)||rate<0){
+  result.innerHTML="<h2>Invalid Input</h2><p>Please enter a valid power, usage time (0–24 hours) and non-negative electricity rate.</p>";
+  return;
+ }
+
+ const dailyEnergy=(power*hours)/1000;
+ const monthlyEnergy=dailyEnergy*30;
+ const yearlyEnergy=dailyEnergy*365;
+
+ const dailyCost=dailyEnergy*rate;
+ const monthlyCost=dailyCost*30;
+ const yearlyCost=dailyCost*365;
+
+ const money=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+ const energy=n=>n.toLocaleString("en-US",{maximumFractionDigits:4});
+
+ result.innerHTML=`
+ <h2>Electricity Cost Result</h2>
+ <p><strong>Daily Energy:</strong> ${energy(dailyEnergy)} kWh</p>
+ <p><strong>Monthly Energy (30 days):</strong> ${energy(monthlyEnergy)} kWh</p>
+ <p><strong>Yearly Energy (365 days):</strong> ${energy(yearlyEnergy)} kWh</p>
+ <hr>
+ <p><strong>Daily Cost:</strong> ${money(dailyCost)}</p>
+ <p><strong>Monthly Cost:</strong> ${money(monthlyCost)}</p>
+ <p><strong>Yearly Cost:</strong> ${money(yearlyCost)}</p>
+ <p><small>Currency is shown in the same unit as the rate you entered.</small></p>
+ `;
+}
+</script>
+</body>
+</html>
