@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Length Converter - Free Online Unit Converter | SmartCalc World</title>
+  <meta name="description" content="Convert length and distance units online for free. Convert meters, kilometers, centimeters, millimeters, inches, feet, yards and miles instantly.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://smartcalc-world.biplobsaha-9000.workers.dev/length-converter/">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f3f6fb; color: #202938;
+    }
+    .container {
+      max-width: 650px; margin: 35px auto;
+      background: white; padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 5px 22px rgba(0,0,0,.08);
+    }
+    h1 { color: #1769aa; text-align: center; }
+    .intro { text-align: center; color: #596579; line-height: 1.6; }
+    label { display: block; margin: 18px 0 7px; font-weight: bold; }
+    input, select {
+      width: 100%; padding: 13px;
+      border: 1px solid #ccd4df; border-radius: 8px;
+      font-size: 16px; background: white;
+    }
+    button {
+      width: 100%; padding: 14px; margin-top: 22px;
+      border: 0; border-radius: 8px;
+      background: #1769aa; color: white;
+      font-size: 17px; font-weight: bold; cursor: pointer;
+    }
+    button:hover { background: #105487; }
+    .result {
+      display: none; margin-top: 22px; padding: 18px;
+      background: #eef6ff; border-radius: 10px;
+      text-align: center; line-height: 1.8;
+    }
+    .result strong { color: #1769aa; font-size: 23px; }
+    .info { margin-top: 28px; line-height: 1.7; }
+    .back { display: inline-block; margin-top: 22px; color: #1769aa; }
+    footer { text-align: center; color: #788397; margin-top: 25px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Length Converter</h1>
+    <p class="intro">Convert length and distance measurements instantly with this free online unit converter.</p>
+
+    <label for="value">Enter Value</label>
+    <input type="number" id="value" step="any" placeholder="Enter a number">
+
+    <label for="from">From Unit</label>
+    <select id="from">
+      <option value="m">Meter (m)</option>
+      <option value="km">Kilometer (km)</option>
+      <option value="cm">Centimeter (cm)</option>
+      <option value="mm">Millimeter (mm)</option>
+      <option value="in">Inch (in)</option>
+      <option value="ft">Foot (ft)</option>
+      <option value="yd">Yard (yd)</option>
+      <option value="mi">Mile (mi)</option>
+    </select>
+
+    <label for="to">To Unit</label>
+    <select id="to">
+      <option value="km">Kilometer (km)</option>
+      <option value="m">Meter (m)</option>
+      <option value="cm">Centimeter (cm)</option>
+      <option value="mm">Millimeter (mm)</option>
+      <option value="in">Inch (in)</option>
+      <option value="ft">Foot (ft)</option>
+      <option value="yd">Yard (yd)</option>
+      <option value="mi">Mile (mi)</option>
+    </select>
+
+    <button onclick="convert()">Convert Length</button>
+
+    <section class="result" id="result" aria-live="polite">
+      <div>Converted Result</div>
+      <strong id="answer"></strong>
+      <div id="details"></div>
+    </section>
+
+    <section class="info">
+      <h2>Common Length Conversion Units</h2>
+      <p>1 kilometer = 1,000 meters</p>
+      <p>1 meter = 100 centimeters</p>
+      <p>1 centimeter = 10 millimeters</p>
+      <p>1 inch = 2.54 centimeters</p>
+      <p>1 foot = 12 inches</p>
+      <p>1 mile = 1,609.344 meters</p>
+      <p>This converter is useful for students, engineers, construction workers and everyday measurements.</p>
+    </section>
+
+    <a class="back" href="/">← Back to SmartCalc World Home</a>
+    <footer>© 2026 SmartCalc World. All rights reserved.</footer>
+  </main>
+
+  <script>
+    const factors = {
+      m: 1,
+      km: 1000,
+      cm: 0.01,
+      mm: 0.001,
+      in: 0.0254,
+      ft: 0.3048,
+      yd: 0.9144,
+      mi: 1609.344
+    };
+
+    function convert() {
+      const input = document.getElementById("value");
+      const value = Number(input.value);
+      const from = document.getElementById("from").value;
+      const to = document.getElementById("to").value;
+
+      if (input.value.trim() === "" || !Number.isFinite(value)) {
+        alert("Please enter a valid number.");
+        return;
+      }
+
+      const converted = value * factors[from] / factors[to];
+      const formatted = Number(converted.toPrecision(12)).toLocaleString("en-US", {
+        maximumFractionDigits: 10
+      });
+
+      document.getElementById("answer").textContent =
+        formatted + " " + to;
+
+      document.getElementById("details").textContent =
+        value + " " + from + " = " + formatted + " " + to;
+
+      document.getElementById("result").style.display = "block";
+    }
+  </script>
+</body>
+</html>
