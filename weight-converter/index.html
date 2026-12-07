@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weight Converter - Free Online Weight Calculator | SmartCalc World</title>
+<meta name="description" content="Convert weight and mass units online for free. Convert kilograms, grams, milligrams, pounds, and ounces quickly with SmartCalc World.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://smartcalc-world.biplobsaha-9000.workers.dev/weight-converter/">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#243047;line-height:1.6}
+.container{max-width:850px;margin:35px auto;padding:20px}
+.card{background:#fff;padding:28px;border-radius:16px;box-shadow:0 5px 22px rgba(0,0,0,.07)}
+h1{color:#174ea6;text-align:center;margin-top:0}
+.subtitle{text-align:center;color:#667085}
+label{display:block;font-weight:bold;margin:16px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #ccd3df;border-radius:8px;font-size:16px}
+button{width:100%;padding:14px;margin-top:20px;background:#1769e0;color:#fff;border:0;border-radius:8px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#0e4fae}
+.result{margin-top:20px;padding:18px;background:#eaf3ff;border-radius:10px;text-align:center;font-size:20px;font-weight:bold;color:#174ea6;overflow-wrap:anywhere}
+.info{margin-top:28px}
+a{color:#1769e0}
+footer{text-align:center;color:#667085;margin-top:25px;font-size:14px}
+@media(max-width:600px){.container{margin:12px auto;padding:12px}.card{padding:20px}}
+</style>
+</head>
+
+<body>
+<div class="container">
+<div class="card">
+<h1>Weight Converter</h1>
+<p class="subtitle">Convert weight units quickly and easily for free.</p>
+
+<label for="weight">Enter Weight</label>
+<input type="number" id="weight" placeholder="Enter a value" min="0" step="any">
+
+<label for="fromUnit">From Unit</label>
+<select id="fromUnit">
+<option value="kg">Kilogram (kg)</option>
+<option value="g">Gram (g)</option>
+<option value="mg">Milligram (mg)</option>
+<option value="lb">Pound (lb)</option>
+<option value="oz">Ounce (oz)</option>
+<option value="ton">Metric Tonne (t)</option>
+</select>
+
+<label for="toUnit">To Unit</label>
+<select id="toUnit">
+<option value="g">Gram (g)</option>
+<option value="kg">Kilogram (kg)</option>
+<option value="mg">Milligram (mg)</option>
+<option value="lb">Pound (lb)</option>
+<option value="oz">Ounce (oz)</option>
+<option value="ton">Metric Tonne (t)</option>
+</select>
+
+<button onclick="convertWeight()">Convert Weight</button>
+
+<div class="result" id="result" aria-live="polite">
+Your result will appear here.
+</div>
+
+<div class="info">
+<h2>About Weight Converter</h2>
+<p>This free online weight converter helps you convert between kilograms, grams, milligrams, pounds, ounces, and metric tonnes.</p>
+
+<h2>Common Weight Conversion Values</h2>
+<ul>
+<li>1 Kilogram = 1000 Grams</li>
+<li>1 Gram = 1000 Milligrams</li>
+<li>1 Kilogram ≈ 2.20462 Pounds</li>
+<li>1 Pound = 16 Ounces</li>
+<li>1 Metric Tonne = 1000 Kilograms</li>
+</ul>
+</div>
+
+<p><a href="/">← Back to SmartCalc World Home</a></p>
+</div>
+
+<footer>© 2026 SmartCalc World. All rights reserved.</footer>
+</div>
+
+<script>
+function convertWeight(){
+ const value=parseFloat(document.getElementById("weight").value);
+ const from=document.getElementById("fromUnit").value;
+ const to=document.getElementById("toUnit").value;
+ const result=document.getElementById("result");
+
+ const factors={
+  kg:1,
+  g:0.001,
+  mg:0.000001,
+  lb:0.45359237,
+  oz:0.028349523125,
+  ton:1000
+ };
+
+ if(!Number.isFinite(value)||value<0){
+  result.textContent="Please enter a valid non-negative weight.";
+  return;
+ }
+
+ const converted=value*factors[from]/factors[to];
+ const units={
+  kg:"kg",g:"g",mg:"mg",lb:"lb",oz:"oz",ton:"tonnes"
+ };
+
+ result.textContent=value+" "+units[from]+" = "+
+ converted.toLocaleString("en-US",{maximumFractionDigits:8})+
+ " "+units[to];
+}
+</script>
+</body>
+</html>
