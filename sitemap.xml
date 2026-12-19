@@ -2,87 +2,103 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://smartcalc-world.biplobsaha-9000.workers.dev/</loc>
+  <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://smartcalc-world.biplobsaha-9000.workers.dev/percentage-calculator/</loc>
+   <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://smartcalc-world.biplobsaha-9000.workers.dev/bmi-calculator/</loc>
+   <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://smartcalc-world.biplobsaha-9000.workers.dev/age-calculator/</loc>
+   <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://smartcalc-world.biplobsaha-9000.workers.dev/discount-calculator/</loc>
+  <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://smartcalc-world.biplobsaha-9000.workers.dev/profit-loss-calculator/</loc>
+   <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://smartcalc-world.biplobsaha-9000.workers.dev/length-converter/</loc>
+   <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://smartcalc-world.biplobsaha-9000.workers.dev/loan-emi-calculator/</loc>
+  <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://smartcalc-world.biplobsaha-9000.workers.dev/compound-interest-calculator/</loc>
+   <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://smartcalc-world.biplobsaha-9000.workers.dev/date-calculator/</loc>
+   <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://smartcalc-world.biplobsaha-9000.workers.dev/temperature-converter/</loc>
+   <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://smartcalc-world.biplobsaha-9000.workers.dev/weight-converter/</loc>
+   <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://smartcalc-world.biplobsaha-9000.workers.dev/area-calculator/</loc>
+   <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://smartcalc-world.biplobsaha-9000.workers.dev/electricity-cost-calculator/</loc>
+   <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://smartcalc-world.biplobsaha-9000.workers.dev/data-storage-converter/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://smartcalc-world.biplobsaha-9000.workers.dev/fuel-cost-calculator/</loc>
+   <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://smartcalc-world.biplobsaha-9000.workers.dev/about.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
 </url>
